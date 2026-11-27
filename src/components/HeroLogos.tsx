@@ -1,17 +1,20 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import type { HeroLogo } from "../content";
 
 /**
- * Partner tiles under the hero photo. Hover lifts a tile; a click makes it pop,
- * straighten and move to the front with its name, while the others fan out.
+ * Partner tiles under the hero photo. Hover lifts a tile. The first click makes it
+ * pop to the front with its name; clicking the active tile (or its name) opens the
+ * institution's website in a new tab.
  */
 export function HeroLogos({ logos }: { logos: HeroLogo[] }) {
   const [active, setActive] = useState<number | null>(null);
   const [burst, setBurst] = useState(0);
 
-  const pick = (i: number) => {
-    setActive((cur) => (cur === i ? null : i));
-    setBurst((b) => b + 1); // restarts the pop animation on every click
+  const onClick = (i: number) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (active === i) return; // already popped: follow the link
+    e.preventDefault();
+    setActive(i);
+    setBurst((b) => b + 1); // restarts the pop animation
   };
 
   return (
@@ -19,18 +22,19 @@ export function HeroLogos({ logos }: { logos: HeroLogo[] }) {
       {logos.map((l, i) => {
         const on = active === i;
         return (
-          <button
+          <a
             key={on ? `${l.name}-${burst}` : l.name}
-            type="button"
+            href={l.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className={on ? "logo-tile active" : "logo-tile"}
             style={{ ["--ring" as string]: l.color }}
-            aria-pressed={on}
-            aria-label={l.name}
-            onClick={() => pick(i)}
+            aria-label={on ? `Open the ${l.name} website` : `${l.name}: show details`}
+            onClick={onClick(i)}
           >
             <img src={l.logo} alt="" />
-            <span className="logo-name">{l.name}</span>
-          </button>
+            <span className="logo-name">{l.name} ↗</span>
+          </a>
         );
       })}
     </div>
