@@ -1,23 +1,49 @@
-# ZK-SLA Health: Project Website
+<p align="center">
+  <img src="design/logo-lockup.png" alt="Smart Intelligent System" width="70%">
+</p>
 
-Public website of the [Shaker Genopole](https://genopole.agorize.com/en/challenges/shaker-19) (Edition #19, 2026) research project *Zero-Knowledge Smart Contracts for Service-Level Agreements in Healthcare Edge-Cloud AIoT* (IBISC Laboratory, Université d'Évry Paris-Saclay).
+# Smart Intelligent System: Project Website
 
-The site is static (HTML, CSS, a little JavaScript; KaTeX and Google Fonts from CDNs) and is deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`. The paper and figures live in the project repository, [Shaker-Genopole/article](https://github.com/Shaker-Genopole/article).
+Website of the [Shaker Genopole Program 2026](https://genopole.agorize.com/en/challenges/shaker-19) research project *Zero-Knowledge Smart Contracts for Service-Level Agreements in Microservice-Based Healthcare Edge-to-Cloud IoT Deployments* (IBISC Laboratory, Université Évry Paris-Saclay). The paper and figures live in [Shaker-Genopole/article](https://github.com/Shaker-Genopole/article).
+
+The site is a React + TypeScript single-page app built with Vite. Views (Overview, Research, Architecture, AI Agents, Timeline, Evaluation, Team) switch through hash routes such as `#/timeline` without reloading the page, and each view is loaded on first visit.
+
+## Project Structure
 
 ```
+deployment/
+├── src/
+│   ├── content.ts          # All text and data: edit here to update the site
+│   ├── App.tsx             # Header, hero, tab bar, pager, footer
+│   ├── router.ts           # Hash routes
+│   ├── views/              # One component per tab
+│   ├── components/         # Figure rows, lightbox, KaTeX, achievements carousel
+│   └── styles.css          # Évry / IBISC / Paris-Saclay palette
+├── public/                 # Figures, logos, achievement photos, hero photo (img/hero.jpg)
+├── design/                 # logo.drawio source and its SVG/PNG exports
 ├── index.html
-└── assets/
-    ├── css/style.css
-    ├── js/main.js        # KaTeX rendering, figure lightbox, section highlighting
-    ├── figures/          # PNG renders of the paper's architecture diagrams
-    ├── logos/            # Partner logos
-    └── img/              # Campus photo, background pattern
+└── .github/workflows/pages.yml   # Build and deploy to GitHub Pages on push to main
 ```
 
-Preview locally:
+## Development
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev        # http://localhost:5173 with hot reload
+npm run build      # type-check and build to dist/
+npm run preview    # serve dist/
 ```
 
-*Campus photo: Plindenbaum, "Centre National de Génotypage", [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Centre_National_de_Genotypage.jpg). Logos belong to their institutions.*
+Common updates, all in `src/content.ts`:
+
+| To change | Edit |
+|---|---|
+| Timeline phases, milestones and events | `phases` |
+| Achievements carousel (one photo and one link per event) | `achievements` |
+| Team, partners, references | `people`, `partners`, `references` |
+| Hero photo | replace `public/img/hero.jpg` |
+| Logo | edit `design/logo.drawio`, export page 1 to `public/logo.svg` |
+
+## Credits
+
+Campus photo: Plindenbaum, "Centre National de Génotypage", [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Centre_National_de_Genotypage.jpg). JDSE 2026 photos: [IBISC Laboratory](https://www.ibisc.univ-evry.fr/anais-sadoudi-et-huyen-trang-le-recoivent-le-best-presentation-award-a-la-jdse-2026-english-version-below/). Logos belong to their institutions.
