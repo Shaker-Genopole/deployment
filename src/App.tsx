@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, type ComponentType } from "react";
 import { heroLogos, project } from "./content";
-import { HeroLogos } from "./components/HeroLogos";
+import { HeroVisual } from "./components/HeroVisual";
 import { LightboxProvider } from "./components/Lightbox";
 import { href, routes, useRoute, type RouteId } from "./router";
 
@@ -93,10 +93,7 @@ export function App() {
               </div>
             </div>
             <div className="hero-visual">
-              <div className="photo-ring">
-                <img src={project.heroPhoto} alt={project.heroPhotoAlt} width={640} height={640} />
-              </div>
-              <HeroLogos logos={heroLogos} />
+              <HeroVisual photo={project.heroPhoto} alt={project.heroPhotoAlt} logos={heroLogos} />
             </div>
           </div>
         </div>
