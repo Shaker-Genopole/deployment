@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, type ComponentType } from "react";
 import { heroLogos, project } from "./content";
+import { HeroLogos } from "./components/HeroLogos";
 import { LightboxProvider } from "./components/Lightbox";
 import { href, routes, useRoute, type RouteId } from "./router";
 
@@ -24,7 +25,7 @@ export function App() {
   const next = routes[index + 1];
 
   useEffect(() => {
-    document.title = `${routes[index].label} · ${project.short}`;
+    document.title = `${project.short}: ${routes[index].label}`;
     if (first.current) {
       first.current = false;
       return;
@@ -42,7 +43,7 @@ export function App() {
             <img className="brand-mark" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={40} height={46} />
             <span className="brand-text">
               <strong>{project.short}</strong>
-              <span>{project.programme} · IBISC Laboratory</span>
+              <span>{project.programme} at the IBISC Laboratory</span>
             </span>
           </a>
           <a className="gh" href={project.repoUrl}>
@@ -64,7 +65,7 @@ export function App() {
               <p className="authors">
                 {project.authors.map((a, i) => (
                   <span key={a.name}>
-                    {i > 0 && " · "}
+                    {i > 0 && (i === project.authors.length - 1 ? " and " : ", ")}
                     {a.name}
                     <sup>{a.aff.join(",")}</sup>
                   </span>
@@ -95,13 +96,7 @@ export function App() {
               <div className="photo-ring">
                 <img src={project.heroPhoto} alt={project.heroPhotoAlt} width={640} height={640} />
               </div>
-              <div className="logo-tiles">
-                {heroLogos.map((l) => (
-                  <div className="logo-tile" key={l.name}>
-                    <img src={l.logo} alt={l.name} />
-                  </div>
-                ))}
-              </div>
+              <HeroLogos logos={heroLogos} />
             </div>
           </div>
         </div>
@@ -152,7 +147,7 @@ export function App() {
         <div className="wrap">
           <div>
             <p>
-              <b>{project.short}</b> · {project.programme} · IBISC Laboratory, Université Évry Paris-Saclay
+              <b>{project.short}</b>, a {project.programme} project at the IBISC Laboratory, Université Évry Paris-Saclay
             </p>
             <p>
               Website source on <a href={project.repoUrl}>GitHub</a>.

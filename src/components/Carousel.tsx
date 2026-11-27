@@ -32,7 +32,15 @@ export function Carousel({ items }: { items: Achievement[] }) {
           <a className="carousel-media" key={index} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.title}: open on ${host}`}>
             <span className="media-frame">
               <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} />
-              <span className="link-chip">{host} ↗</span>
+              {item.video && (
+                <span className="play-badge" aria-hidden="true">
+                  ▶
+                </span>
+              )}
+              <span className="link-chip">
+                {item.video ? "Watch on " : ""}
+                {host} ↗
+              </span>
             </span>
           </a>
           <span className="carousel-count">

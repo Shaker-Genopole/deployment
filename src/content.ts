@@ -275,7 +275,18 @@ export const partners: Partner[] = [
   { name: "Luxembourg Institute of Science and Technology", logo: asset("logos/list.png"), url: "https://www.list.lu" },
 ];
 
-export const heroLogos: Partner[] = [partners[1], partners[0], partners[2]];
+export interface HeroLogo {
+  name: string;
+  logo: string;
+  /** Ring colour of the tile. */
+  color: string;
+}
+
+export const heroLogos: HeroLogo[] = [
+  { name: "IBISC Laboratory", logo: asset("logos/ibisc.png"), color: "#17324b" },
+  { name: "Genopole", logo: asset("logos/genopole-hd.png"), color: "#1687c9" },
+  { name: "Université Évry Paris-Saclay", logo: asset("logos/univ-evry.png"), color: "#005793" },
+];
 
 export const references: string[] = [
   "J. Groth, “On the Size of Pairing-Based Non-interactive Arguments,” EUROCRYPT 2016, LNCS 9666.",
@@ -292,43 +303,50 @@ export interface Achievement {
   title: string;
   text: string;
   image: { src: string; alt: string; width: number; height: number };
-  /** Post or article the photo opens (LinkedIn post, IBISC news...). */
+  /** Post or article the photo opens. */
   url: string;
+  /** Shows a play badge when the post is a video. */
+  video?: boolean;
 }
-
-/** Huyen-Trang Le's LinkedIn activity; replace with the exact post URL for each event when available. */
-export const linkedinActivity = "https://www.linkedin.com/in/huyentrang-le/recent-activity/all/";
 
 const photo = (file: string, alt: string, width: number, height: number) => ({ src: asset(`achievements/${file}`), alt, width, height });
 
 /** Achievements carousel: one photo per event, in chronological order. */
 export const achievements: Achievement[] = [
   {
-    date: "Jun 1–5, 2026 · Paris-Saclay",
+    date: "June 1–5, 2026 at Paris-Saclay",
     title: "P3S3 Summer School",
-    text: "Privacy & security summer school at Paris-Saclay, where the zero-knowledge protocols behind the IBISC prototype were presented.",
-    image: photo("p3s3.jpg", "P3S3 Summer School participants, Paris-Saclay", 960, 722),
-    url: linkedinActivity,
+    text: "Privacy and security summer school at the Pascal Institute, where the zero-knowledge protocols behind the IBISC prototype were presented.",
+    image: photo("p3s3.jpg", "P3S3 Summer School participants at Paris-Saclay", 960, 722),
+    url: "https://www.linkedin.com/posts/data-security-privacy-ugcPost-7470101773471567872-t3rT/",
   },
   {
-    date: "Sep 24–25, 2026 · Orsay",
-    title: "Best Presentation Award, JDSE 2026",
+    date: "June 5–7, 2026 at Genopole",
+    title: "D4Gen Hackathon 2026",
+    text: "48 hours at the crossroads of AI, health and environment, where the IoT and blockchain prototype was first built.",
+    image: photo("d4gen.jpg", "D4Gen Hackathon 2026 video cover", 1280, 544),
+    url: "https://www.linkedin.com/posts/biotechevents-d4gen-d4genhackathon-ugcPost-7513863806381387777--vXe/",
+    video: true,
+  },
+  {
+    date: "September 24–25, 2026 in Orsay",
+    title: "Best Presentation Award at JDSE 2026",
     text: "Anais Sadoudi and Huyen-Trang Le received the Best Presentation Award at the 11th Junior Conference on Data Science and Engineering for LLMThings, co-authored with Massinissa Hamidi.",
     image: photo("jdse-award.jpg", "JDSE 2026 Best Presentation Award certificate", 1400, 979),
-    url: "https://www.ibisc.univ-evry.fr/anais-sadoudi-et-huyen-trang-le-recoivent-le-best-presentation-award-a-la-jdse-2026-english-version-below/",
+    url: "https://www.linkedin.com/posts/fr%C3%A9d%C3%A9ric-davesne-59962248_ibisc-univevry-universiteparissaclay-ugcPost-7510623411795095552-YI7-/",
   },
   {
-    date: "Sep 30 – Oct 2, 2026",
+    date: "September 30 to October 2, 2026 in Nice",
     title: "ACM womENcourage 2026",
-    text: "Presenting the IBISC research prototype at ACM womENcourage.",
+    text: "Presenting the IBISC research prototype at ACM-W Europe womENcourage.",
     image: photo("womencourage.jpg", "Presentation of the research at ACM womENcourage 2026", 960, 363),
-    url: linkedinActivity,
+    url: "https://www.linkedin.com/posts/mar-toledano-moreno-_womencourage2026-acm-fib-ugcPost-7512536851841171456-0fAG/",
   },
   {
-    date: "Oct 13, 2026 · Genopole",
+    date: "October 13, 2026 at Genopole",
     title: "Selected for Shaker Genopole #19",
     text: "The Shaker #19 cohort at the Genopole Welcome Session, where 14 Shaker projects and 8 Gene.iO startups joined the biocluster.",
     image: photo("shaker-selected.jpg", "Shaker #19 cohort group photo at the Genopole Welcome Session", 957, 948),
-    url: "https://www.linkedin.com/feed/update/urn:li:activity:7531251644857094144/",
+    url: "https://www.linkedin.com/posts/biotechevents-biotech-innovation-ugcPost-7516024556407689216-2_Km/",
   },
 ];
