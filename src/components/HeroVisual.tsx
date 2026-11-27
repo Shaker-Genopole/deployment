@@ -3,8 +3,8 @@ import type { HeroLogo } from "../content";
 
 /**
  * Hero visual: the campus photo inside a hexagon (the project mark) with a live
- * heartbeat trace. The partner institutions sit on its lower vertices as round
- * network nodes. The first click makes a node beat and ripple and shows its name;
+ * heartbeat trace. The partner institutions sit on its vertices as round network
+ * nodes. The first click makes a node beat and ripple and shows its name;
  * clicking the active node (or its name) opens the institution's website.
  */
 export function HeroVisual({ photo, alt, logos }: { photo: string; alt: string; logos: HeroLogo[] }) {
@@ -29,7 +29,6 @@ export function HeroVisual({ photo, alt, logos }: { photo: string; alt: string; 
           </svg>
         </div>
       </div>
-      <span className="hex-dot" aria-hidden="true" />
       <span className="hex-dot" aria-hidden="true" />
       <span className="hex-dot" aria-hidden="true" />
       {logos.map((l, i) => {

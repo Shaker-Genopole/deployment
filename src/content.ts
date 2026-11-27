@@ -288,6 +288,7 @@ export const heroLogos: HeroLogo[] = [
   { name: "IBISC Laboratory", logo: asset("logos/ibisc.png"), color: "#17324b", url: "https://www.ibisc.univ-evry.fr" },
   { name: "Genopole", logo: asset("logos/genopole-hd.png"), color: "#1687c9", url: "https://www.genopole.fr" },
   { name: "Université Évry Paris-Saclay", logo: asset("logos/univ-evry.png"), color: "#005793", url: "https://www.univ-evry.fr" },
+  { name: "LIST Luxembourg", logo: asset("logos/list-mark.png"), color: "#c40050", url: "https://www.list.lu" },
 ];
 
 export const references: string[] = [
