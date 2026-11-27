@@ -1,0 +1,334 @@
+// All page content in one place: edit here to update the site.
+
+export const asset = (path: string): string => `${import.meta.env.BASE_URL}${path}`;
+
+export type Accent = "blue" | "sky" | "plum" | "navy";
+
+export interface Card {
+  icon?: string;
+  title: string;
+  text: string;
+  accent: Accent;
+}
+
+export interface FigureItem {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  title: string;
+  caption: string;
+}
+
+export interface Kpi {
+  name: string;
+  metric: string;
+  method: string;
+}
+
+export interface TimelineEvent {
+  title: string;
+  text: string;
+}
+
+export interface Phase {
+  name: string;
+  dates: string;
+  /** Month index, 0 = June 2026 ... 12 = June 2027 (inclusive range). */
+  start: number;
+  end: number;
+  events: TimelineEvent[];
+}
+
+export interface Person {
+  initials: string;
+  photo: string;
+  name: string;
+  role: string;
+  affiliation: string;
+  orcid: string;
+}
+
+export interface Partner {
+  name: string;
+  logo: string;
+  url: string;
+}
+
+export const project = {
+  short: "Smart Intelligent System",
+  title: "Zero-Knowledge Smart Contracts for Service-Level Agreements in Microservice-Based Healthcare Edge-to-Cloud IoT Deployments",
+  tagline: "Verifiable, privacy-preserving SLA management for healthcare IoT, from the bedside edge to the cloud.",
+  programme: "Shaker Genopole Program 2026",
+  tags: ["Edition #19", "HealthTech", "Target: ESORICS 2027"],
+  authors: [
+    { name: "Huyen-Trang Le", aff: [1] },
+    { name: "Huu-Hung Vuong", aff: [2] },
+    { name: "Adnan Imeri", aff: [3] },
+    { name: "Nazim Agoulmine", aff: [3] },
+  ],
+  affiliations: [
+    "Université Paris-Saclay, France",
+    "Hanoi University of Science and Technology (HUST), Vietnam",
+    "IBISC Laboratory, Université Évry Paris-Saclay, France",
+  ],
+  // Replace public/img/hero.jpg to change the hero photo.
+  heroPhoto: asset("img/hero.jpg"),
+  heroPhotoAlt: "Genopole campus in Évry-Courcouronnes",
+  shakerUrl: "https://genopole.agorize.com/en/challenges/shaker-19",
+  repoUrl: "https://github.com/Shaker-Genopole/deployment",
+};
+
+export const contributions: Card[] = [
+  { title: "Trust", text: "Zero-knowledge smart contracts make SLA compliance verifiable without exposing patient data.", accent: "blue" },
+  { title: "Performance", text: "Multi-tier orchestration places AI services where QoS targets are met.", accent: "sky" },
+  { title: "Deployment", text: "A real ESP32 IoT testbed with multi-agent, policy-based decisions over MCP.", accent: "plum" },
+];
+
+export const stats: { value: string; label: string }[] = [
+  { value: "2", label: "SLA scenarios" },
+  { value: "4", label: "architecture layers" },
+  { value: "12", label: "evaluation KPIs" },
+  { value: "13 mo.", label: "Shaker programme" },
+];
+
+export const problems: Card[] = [
+  { icon: "🧩", title: "Heterogeneity", text: "A cloud, fog and edge continuum with constantly changing operating conditions.", accent: "blue" },
+  { icon: "⏱️", title: "Latency", text: "Cloud round-trips are too slow for ECG alarms, fall detection, and other critical events.", accent: "sky" },
+  { icon: "⚖️", title: "Trust gap", text: "SLAs rely on a centralized, possibly biased entity, with little monitoring or violation detection.", accent: "plum" },
+  { icon: "🧠", title: "AI workloads", text: "AI applications are compute- and network-intensive, with strict QoS requirements.", accent: "navy" },
+];
+
+export const hiddenData = ["Patient identifiers", "Device UUIDs", "Network addresses", "Deployment locations", "Sensor configurations"];
+
+export const tex = {
+  commitment: String.raw`u = \mathrm{Poseidon}(w \,\|\, s), \qquad R(u, w) = 1`,
+  pairing: String.raw`e(A, B) = e(\alpha_1, \beta_2)\cdot e\Big(\textstyle\sum_i u_i\,\mathrm{IC}_i,\ \gamma_2\Big)\cdot e(C, \delta_2)`,
+  compliance: String.raw`\begin{gathered}\max_{t\le T}\ell_t \le \ell_{\max}, \qquad \tfrac{1}{T}\textstyle\sum_{t} a_t \ge \alpha,\\ \max_t\,(\tau_{t+1}-\tau_t) \le \Delta_{\max}\end{gathered}`,
+};
+
+// Pixel sizes of the PNG renders; rows use them to give every figure the same height.
+const sizes: Record<string, [number, number]> = {
+  "agent-execute": [1800, 794],
+  "agent-monitor": [1800, 1027],
+  "agent-orchestrate": [1800, 1032],
+  "agent-validate": [1800, 919],
+  "layers": [1800, 938],
+  "mcp": [1800, 989],
+  "microservice": [1800, 336],
+  "multitier": [1600, 1718],
+  "overview": [1327, 1800],
+  "pipeline": [1068, 1800],
+  "topology": [1800, 1270],
+  "zk-circuit": [1800, 470],
+  "zk-query": [1800, 811],
+  "zk-sequence": [1800, 909],
+};
+
+const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
+  src: asset(`figures/${name}.png`),
+  width: sizes[name][0],
+  height: sizes[name][1],
+  alt,
+  title,
+  caption,
+});
+
+export const figures = {
+  zkSequence: fig("zk-sequence", "zk-SNARK sequence diagram", "zk-SNARK sequence.", "Trusted setup, proof generation by the prover, and on-chain verification."),
+  zkQuery: fig("zk-query", "ZKP logical query models", "Logical query models.", "The verifier asks a predicate and receives only yes or no; record fields stay hidden."),
+  zkCircuit: fig("zk-circuit", "zk-SNARK circuit technical diagram", "Circuit construction.", "Checks, R1CS, bit decomposition, constraint generation, and trusted setup for age, insurer, and date-of-birth attributes."),
+  overview: fig("overview", "General architecture", "General architecture.", "IoT-based EHR collection (AI agent, MCP, SDN-WISE) and blockchain health data sharing (ZKContract, access-control contract, encrypted files on Walrus)."),
+  layers: fig("layers", "Layered architecture", "Layers.", "User, blockchain, LLM decision-making, and edge-to-cloud computing."),
+  topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
+  pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
+  multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
+  microservice: fig("microservice", "Microservice architecture", "Microservices.", "Modular application layer."),
+  mcp: fig("mcp", "Multi-agent orchestration through MCP", "MCP orchestration.", "An agent host interprets tasks and calls the monitoring, orchestration, validation and execution engines through the instrument gateway."),
+  agents: [
+    fig("agent-monitor", "Deployment monitoring agent", "(a)", "Deployment monitoring agent."),
+    fig("agent-orchestrate", "Orchestration agent", "(b)", "Orchestration agent."),
+    fig("agent-validate", "Plan validation agent", "(c)", "Plan validation agent."),
+    fig("agent-execute", "Plan execution agent", "(d)", "Plan execution agent."),
+  ],
+};
+
+export const layers: Card[] = [
+  { title: "Edge layer", text: "Pre-processing, compressed AI inference, emergency detection (falls, abnormal ECG), and resource-aware control of battery, energy and failures.", accent: "sky" },
+  { title: "Cloud layer", text: "Aggregation across edge nodes, large-model training and redeployment, credential and configuration monitoring, CrewAI agent management.", accent: "navy" },
+  { title: "Application layer", text: "Dockerized microservices: web and mobile clients, API gateway, scheduling, messaging, and storage over HTTP and WebSocket.", accent: "blue" },
+];
+
+export const agentSteps: { title: string; text: string }[] = [
+  { title: "Monitor", text: "A nurse asks which corridor devices can stream video. The monitoring agent returns status, location, services and battery for each device." },
+  { title: "Orchestrate", text: "The orchestration agent builds a plan from that status: devices, services, and the activation algorithm." },
+  { title: "Validate", text: "Energy, transmission and security agents check the plan, e.g. lower sampling to 30 Hz and deny esp32-004 to nurse-007." },
+  { title: "Execute", text: "“Request camera stream from esp32-007” becomes an authorized GET /camera/stream call." },
+];
+
+export const kpis: Kpi[] = [
+  { name: "Authorization decision time", metric: "median (s)", method: "Processing time of an access decision" },
+  { name: "Integrity verification", metric: "% success", method: "On-chain digest vs. downloaded file hash" },
+  { name: "Unauthorized access incidents", metric: "count", method: "Failed or unauthorized access attempts" },
+  { name: "Resource usage", metric: "% CPU", method: "CPU usage until task completion" },
+  { name: "Concurrent requests", metric: "% accepted", method: "Authorized requests served under load" },
+  { name: "ZKP proof generation time", metric: "median (ms)", method: "Prover time per proof" },
+  { name: "ZKP verification time", metric: "median (ms)", method: "Verifier time per proof" },
+  { name: "Proof size", metric: "bytes", method: "Serialized proof stored off-chain" },
+  { name: "SLA compliance rate", metric: "% success", method: "Requests completed within SLA targets" },
+  { name: "End-to-end latency", metric: "median (s)", method: "Submission to final verification" },
+  { name: "Gas cost on Sui", metric: "SUI/tx", method: "Average gas cost per transaction" },
+  { name: "Edge energy consumption", metric: "J / Wh", method: "Edge computation and communication" },
+];
+
+export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+/** Index of the first 2027 month in `months`. */
+export const yearSplit = 7;
+
+export const phases: Phase[] = [
+  {
+    name: "Market & technology validation",
+    dates: "Jun – Oct 2026",
+    start: 0,
+    end: 4,
+    events: [
+      { title: "D4Gen Hackathon 2026 (Jun 5–7)", text: "Built the IoT & blockchain prototype." },
+      { title: "P3S3 Summer School (Jun 1–5)", text: "Presented ZKP protocols for the IBISC prototype." },
+      { title: "JDSE 2026 (Sep 24–25)", text: "Paper: LLMThings multi-agent IoT orchestration." },
+      { title: "ACM womENcourage 2026 (Sep 30 – Oct 2)", text: "Presented the IBISC research prototype." },
+    ],
+  },
+  {
+    name: "Product definition & business model",
+    dates: "Oct 2026 – Apr 2027",
+    start: 4,
+    end: 10,
+    events: [
+      { title: "Shaker Genopole #19 (from Oct 2026)", text: "Business model, value proposition and incubation at Genopole." },
+      { title: "CHSF hospital contacts (Nov 2026)", text: "Meeting the IT and cybersecurity (DNSC) team to learn the hospital's architecture." },
+      { title: "HOPSIIA health-data platform", text: "Introduced by Genopole to find more hospital test sites." },
+    ],
+  },
+  {
+    name: "Architecture & implementation",
+    dates: "Sep 2026 – Apr 2027",
+    start: 3,
+    end: 10,
+    events: [
+      { title: "Patent filing, Université Paris-Saclay", text: "New mathematical construction for zero-knowledge SLA proofs that never expose patient data." },
+      { title: "Security proofs of the scheme", text: "Soundness and zero-knowledge proofs, presented at IBISC." },
+      { title: "Native zk-SNARK Groth16 on Sui", text: "Builds the proof circuits and smart contracts the patent protects." },
+    ],
+  },
+  {
+    name: "Testing & technical validation",
+    dates: "Sep 2026 – Apr 2027",
+    start: 3,
+    end: 10,
+    events: [
+      { title: "ESORICS 2026 (Rome, Sep 14–18)", text: "Security review of our test scenarios." },
+      { title: "FC 2027 (Barbados, Feb 8–12)", text: "Peer review of the zk-SNARK SLA scheme." },
+      { title: "Platform pathway like BaaS", text: "Hosted platform and SDK to show investors." },
+    ],
+  },
+  {
+    name: "Market engagement & partnerships",
+    dates: "Nov 2026 – Jun 2027",
+    start: 5,
+    end: 12,
+    events: [
+      { title: "CICT Hackathon", text: "Built LLM Access: multi-agent, policy-based IoT access control over MCP." },
+      { title: "DeMythif.AI Winter School (Mar 2027)", text: "Trustworthy-AI methods for the multi-agent decision layer." },
+      { title: "D4Gen Hackathon 2027", text: "Pitch the matured platform to hospital and industry partners." },
+    ],
+  },
+  {
+    name: "Case studies & dissemination",
+    dates: "May – Jun 2027",
+    start: 11,
+    end: 12,
+    events: [
+      { title: "SATT Paris-Saclay application (2027)", text: "Maturation funding to turn the patented zk-SNARK method into a product." },
+      { title: "Publications and documentation", text: "Privacy work presented at P3S3, Paris-Saclay." },
+      { title: "Investor pitch and business plan", text: "Public docs and articles to make the platform accessible." },
+    ],
+  },
+];
+
+export const milestones: { title: string; text: string }[] = [
+  { title: "Paper", text: "ESORICS 2027 submission, then an extended version for the IEEE Internet of Things Journal." },
+  { title: "Prototype", text: "QoS-aware smart contracts and zk-SNARK compliance proofs on Sui." },
+  { title: "Transfer", text: "Startup or industrial collaboration within the Genopole ecosystem." },
+];
+
+export const people: Person[] = [
+  { initials: "HL", photo: asset("team/huyen-trang-le.jpg"), name: "Huyen-Trang Le", role: "Lead researcher", affiliation: "IBISC, ECE × CNAM", orcid: "0009-0004-3738-0235" },
+  { initials: "HV", photo: asset("team/huu-hung-vuong.jpg"), name: "Huu-Hung Vuong", role: "Core developer", affiliation: "BKC, HUST", orcid: "0009-0001-1269-8499" },
+  { initials: "AI", photo: asset("team/adnan-imeri.jpg"), name: "Dr. Adnan Imeri", role: "Supervisor", affiliation: "IBISC, LIST Luxembourg", orcid: "0000-0001-6966-7610" },
+  { initials: "NA", photo: asset("team/nazim-agoulmine.jpg"), name: "Prof. Nazim Agoulmine", role: "Supervisor", affiliation: "IBISC, Univ. Évry", orcid: "0000-0002-3461-4284" },
+];
+
+export const partners: Partner[] = [
+  { name: "Genopole", logo: asset("logos/genopole.png"), url: "https://www.genopole.fr" },
+  { name: "IBISC Laboratory", logo: asset("logos/ibisc.png"), url: "https://www.ibisc.univ-evry.fr" },
+  { name: "Université d'Évry Paris-Saclay", logo: asset("logos/ueve-paris-saclay.png"), url: "https://www.univ-evry.fr" },
+  { name: "Luxembourg Institute of Science and Technology", logo: asset("logos/list.png"), url: "https://www.list.lu" },
+];
+
+export const heroLogos: Partner[] = [partners[1], partners[0], partners[2]];
+
+export const references: string[] = [
+  "J. Groth, “On the Size of Pairing-Based Non-interactive Arguments,” EUROCRYPT 2016, LNCS 9666.",
+  "X. Sun et al., “A Survey on Zero-Knowledge Proof in Blockchain,” IEEE Network, 35(4), 2021.",
+  "G. Danezis et al., “Walrus: An Efficient Decentralized Storage Network,” arXiv:2505.05370, 2025.",
+  "L. Galluccio et al., “SDN-WISE: Design, Prototyping and Experimentation of a Stateful SDN Solution for Wireless Sensor Networks,” IEEE INFOCOM 2015.",
+  "H. Taherdoost, “Smart Contracts in Blockchain Technology: A Critical Review,” Information, 14(2), 2023.",
+  "I. Makhdoom et al., “PrivySharing: A Blockchain-Based Framework for Privacy-Preserving and Secure Data Sharing in Smart Cities,” Computers & Security, 88, 2020.",
+  "Sui Documentation, Groth16; Model Context Protocol specification.",
+];
+
+export interface Achievement {
+  date: string;
+  title: string;
+  text: string;
+  image: { src: string; alt: string; width: number; height: number };
+  /** Post or article the photo opens (LinkedIn post, IBISC news...). */
+  url: string;
+}
+
+/** Huyen-Trang Le's LinkedIn activity; replace with the exact post URL for each event when available. */
+export const linkedinActivity = "https://www.linkedin.com/in/huyentrang-le/recent-activity/all/";
+
+const photo = (file: string, alt: string, width: number, height: number) => ({ src: asset(`achievements/${file}`), alt, width, height });
+
+/** Achievements carousel: one photo per event, in chronological order. */
+export const achievements: Achievement[] = [
+  {
+    date: "Jun 1–5, 2026 · Paris-Saclay",
+    title: "P3S3 Summer School",
+    text: "Privacy & security summer school at Paris-Saclay, where the zero-knowledge protocols behind the IBISC prototype were presented.",
+    image: photo("p3s3.jpg", "P3S3 Summer School participants, Paris-Saclay", 960, 722),
+    url: linkedinActivity,
+  },
+  {
+    date: "Sep 24–25, 2026 · Orsay",
+    title: "Best Presentation Award, JDSE 2026",
+    text: "Anais Sadoudi and Huyen-Trang Le received the Best Presentation Award at the 11th Junior Conference on Data Science and Engineering for LLMThings, co-authored with Massinissa Hamidi.",
+    image: photo("jdse-award.jpg", "JDSE 2026 Best Presentation Award certificate", 1400, 979),
+    url: "https://www.ibisc.univ-evry.fr/anais-sadoudi-et-huyen-trang-le-recoivent-le-best-presentation-award-a-la-jdse-2026-english-version-below/",
+  },
+  {
+    date: "Sep 30 – Oct 2, 2026",
+    title: "ACM womENcourage 2026",
+    text: "Presenting the IBISC research prototype at ACM womENcourage.",
+    image: photo("womencourage.jpg", "Presentation of the research at ACM womENcourage 2026", 960, 363),
+    url: linkedinActivity,
+  },
+  {
+    date: "Oct 13, 2026 · Genopole",
+    title: "Selected for Shaker Genopole #19",
+    text: "The Shaker #19 cohort at the Genopole Welcome Session, where 14 Shaker projects and 8 Gene.iO startups joined the biocluster.",
+    image: photo("shaker-selected.jpg", "Shaker #19 cohort group photo at the Genopole Welcome Session", 957, 948),
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7531251644857094144/",
+  },
+];
