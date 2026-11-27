@@ -30,8 +30,10 @@ export function Carousel({ items }: { items: Achievement[] }) {
         </button>
         <div className="carousel-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-live="polite">
           <a className="carousel-media" key={index} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.title}: open on ${host}`}>
-            <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} />
-            <span className="link-chip">{host} ↗</span>
+            <span className="media-frame">
+              <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} />
+              <span className="link-chip">{host} ↗</span>
+            </span>
           </a>
           <span className="carousel-count">
             {index + 1} / {count}
