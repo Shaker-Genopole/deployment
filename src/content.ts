@@ -101,12 +101,6 @@ export const problems: Card[] = [
 
 export const hiddenData = ["Patient identifiers", "Device UUIDs", "Network addresses", "Deployment locations", "Sensor configurations"];
 
-export const tex = {
-  commitment: String.raw`u = \mathrm{Poseidon}(w \,\|\, s), \qquad R(u, w) = 1`,
-  pairing: String.raw`e(A, B) = e(\alpha_1, \beta_2)\cdot e\Big(\textstyle\sum_i u_i\,\mathrm{IC}_i,\ \gamma_2\Big)\cdot e(C, \delta_2)`,
-  compliance: String.raw`\begin{gathered}\max_{t\le T}\ell_t \le \ell_{\max}, \qquad \tfrac{1}{T}\textstyle\sum_{t} a_t \ge \alpha,\\ \max_t\,(\tau_{t+1}-\tau_t) \le \Delta_{\max}\end{gathered}`,
-};
-
 // Pixel sizes of the PNG renders; rows use them to give every figure the same height.
 const sizes: Record<string, [number, number]> = {
   "agent-execute": [1800, 794],
@@ -120,9 +114,6 @@ const sizes: Record<string, [number, number]> = {
   "overview": [1327, 1800],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
-  "zk-circuit": [1800, 470],
-  "zk-query": [1800, 811],
-  "zk-sequence": [1800, 909],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
@@ -135,9 +126,6 @@ const fig = (name: string, alt: string, title: string, caption: string): FigureI
 });
 
 export const figures = {
-  zkSequence: fig("zk-sequence", "zk-SNARK sequence diagram", "zk-SNARK sequence.", "Trusted setup, proof generation by the prover, and on-chain verification."),
-  zkQuery: fig("zk-query", "ZKP logical query models", "Logical query models.", "The verifier asks a predicate and receives only yes or no; record fields stay hidden."),
-  zkCircuit: fig("zk-circuit", "zk-SNARK circuit technical diagram", "Circuit construction.", "Checks, R1CS, bit decomposition, constraint generation, and trusted setup for age, insurer, and date-of-birth attributes."),
   overview: fig("overview", "General architecture", "General architecture.", "IoT-based EHR collection (AI agent, MCP, SDN-WISE) and blockchain health data sharing (ZKContract, access-control contract, encrypted files on Walrus)."),
   layers: fig("layers", "Layered architecture", "Layers.", "User, blockchain, LLM decision-making, and edge-to-cloud computing."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),

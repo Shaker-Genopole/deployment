@@ -1,5 +1,5 @@
 import { figures, layers } from "../content";
-import { Figure, FigureRow } from "../components/Figure";
+import { Figure } from "../components/Figure";
 import { Section, Tile } from "../components/ui";
 
 export function Architecture() {
@@ -14,7 +14,6 @@ export function Architecture() {
           <Figure item={figures.layers} />
         </div>
       </div>
-      <FigureRow items={[figures.pipeline, figures.multitier, figures.topology]} />
       <Figure item={figures.microservice} />
     </Section>
   );
