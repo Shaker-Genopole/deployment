@@ -3,7 +3,7 @@ import { Section } from "../components/ui";
 
 export function Evaluation() {
   return (
-    <Section title="Evaluation plan" lede="Prototype on a Sui network with ESP32 sensors and edge servers. All values are still to be measured.">
+    <Section title="Evaluation plan" lede="Prototype on a blockchain network with ESP32 sensors and edge servers. All values are still to be measured.">
       <div className="table-wrap">
         <table>
           <thead>

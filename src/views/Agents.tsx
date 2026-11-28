@@ -20,7 +20,7 @@ export function Agents() {
       <FigureRow items={[validate, execute]} />
       <p className="callout">
         Each intent yields a chain of status records, plan, validation result and executed request. These measurements (latency, availability, sampling rate)
-        are the inputs from which the circuits prove SLA compliance.
+        are the inputs from which SLA compliance is proven.
       </p>
     </Section>
   );

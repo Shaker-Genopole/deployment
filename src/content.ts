@@ -126,7 +126,7 @@ const fig = (name: string, alt: string, title: string, caption: string): FigureI
 });
 
 export const figures = {
-  overview: fig("overview", "General architecture", "General architecture.", "IoT-based EHR collection (AI agent, MCP, SDN-WISE) and blockchain health data sharing (ZKContract, access-control contract, encrypted files on Walrus)."),
+  overview: fig("overview", "General architecture", "General architecture.", "IoT-based EHR collection (AI agent, MCP, SDN-WISE) and blockchain health data sharing (SLA contract, access-control contract, encrypted files in decentralized storage)."),
   layers: fig("layers", "Layered architecture", "Layers.", "User, blockchain, LLM decision-making, and edge-to-cloud computing."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
   pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
@@ -165,7 +165,7 @@ export const kpis: Kpi[] = [
   { name: "Proof size", metric: "bytes", method: "Serialized proof stored off-chain" },
   { name: "SLA compliance rate", metric: "% success", method: "Requests completed within SLA targets" },
   { name: "End-to-end latency", metric: "median (s)", method: "Submission to final verification" },
-  { name: "Gas cost on Sui", metric: "SUI/tx", method: "Average gas cost per transaction" },
+  { name: "Transaction cost", metric: "fee / tx", method: "Average on-chain fee per transaction" },
   { name: "Edge energy consumption", metric: "J / Wh", method: "Edge computation and communication" },
 ];
 
@@ -203,9 +203,9 @@ export const phases: Phase[] = [
     start: 3,
     end: 10,
     events: [
-      { title: "Patent filing, Université Paris-Saclay", text: "New mathematical construction for zero-knowledge SLA proofs that never expose patient data." },
+      { title: "Patent filing, Université Paris-Saclay", text: "Patent protection for SLA verification that never exposes patient data." },
       { title: "Security proofs of the scheme", text: "Soundness and zero-knowledge proofs, presented at IBISC." },
-      { title: "Native zk-SNARK Groth16 on Sui", text: "Builds the proof circuits and smart contracts the patent protects." },
+      { title: "Prototype smart contracts", text: "Builds the smart contracts the patent protects." },
     ],
   },
   {
@@ -215,7 +215,7 @@ export const phases: Phase[] = [
     end: 10,
     events: [
       { title: "ESORICS 2026 (Rome, Sep 14–18)", text: "Security review of our test scenarios." },
-      { title: "FC 2027 (Barbados, Feb 8–12)", text: "Peer review of the zk-SNARK SLA scheme." },
+      { title: "FC 2027 (Barbados, Feb 8–12)", text: "Peer review of the SLA scheme." },
       { title: "Platform pathway like BaaS", text: "Hosted platform and SDK to show investors." },
     ],
   },
@@ -236,7 +236,7 @@ export const phases: Phase[] = [
     start: 11,
     end: 12,
     events: [
-      { title: "SATT Paris-Saclay application (2027)", text: "Maturation funding to turn the patented zk-SNARK method into a product." },
+      { title: "SATT Paris-Saclay application (2027)", text: "Maturation funding to turn the patented method into a product." },
       { title: "Publications and documentation", text: "Privacy work presented at P3S3, Paris-Saclay." },
       { title: "Investor pitch and business plan", text: "Public docs and articles to make the platform accessible." },
     ],
@@ -245,7 +245,7 @@ export const phases: Phase[] = [
 
 export const milestones: { title: string; text: string }[] = [
   { title: "Paper", text: "ESORICS 2027 submission, then an extended version for the IEEE Internet of Things Journal." },
-  { title: "Prototype", text: "QoS-aware smart contracts and zk-SNARK compliance proofs on Sui." },
+  { title: "Prototype", text: "QoS-aware smart contracts with privacy-preserving compliance checks." },
   { title: "Transfer", text: "Startup or industrial collaboration within the Genopole ecosystem." },
 ];
 
@@ -280,13 +280,11 @@ export const heroLogos: HeroLogo[] = [
 ];
 
 export const references: string[] = [
-  "J. Groth, “On the Size of Pairing-Based Non-interactive Arguments,” EUROCRYPT 2016, LNCS 9666.",
   "X. Sun et al., “A Survey on Zero-Knowledge Proof in Blockchain,” IEEE Network, 35(4), 2021.",
-  "G. Danezis et al., “Walrus: An Efficient Decentralized Storage Network,” arXiv:2505.05370, 2025.",
   "L. Galluccio et al., “SDN-WISE: Design, Prototyping and Experimentation of a Stateful SDN Solution for Wireless Sensor Networks,” IEEE INFOCOM 2015.",
   "H. Taherdoost, “Smart Contracts in Blockchain Technology: A Critical Review,” Information, 14(2), 2023.",
   "I. Makhdoom et al., “PrivySharing: A Blockchain-Based Framework for Privacy-Preserving and Secure Data Sharing in Smart Cities,” Computers & Security, 88, 2020.",
-  "Sui Documentation, Groth16; Model Context Protocol specification.",
+  "Model Context Protocol specification.",
 ];
 
 export interface Achievement {

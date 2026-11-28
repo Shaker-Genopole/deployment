@@ -11,9 +11,8 @@ export function Overview() {
           provider sees the whole deployment.
         </p>
         <p>
-          We place <b>zero-knowledge SLA smart contracts</b> between providers and consumers on the <a href="https://sui.io">Sui</a> blockchain. The provider
-          proves with a zk-SNARK, verified by Sui's native Groth16 verifier, that a QoS predicate holds over measured telemetry; the contract then applies the
-          agreed penalty or incentive. An LLM-agent layer turns the natural-language intents of medical staff into device actions through the{" "}
+          We place <b>zero-knowledge SLA smart contracts</b> between providers and consumers on a blockchain. The provider proves that the agreed quality of
+          service held over measured telemetry, without revealing the telemetry itself; the contract then applies the agreed penalty or incentive. An LLM-agent layer turns the natural-language intents of medical staff into device actions through the{" "}
           <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP), and every intent leaves the traceable record that the proofs are built on.
         </p>
         <div className="stats">
