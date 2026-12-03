@@ -1,5 +1,5 @@
 import { figures, kpis } from "../content";
-import { FigureRow } from "../components/Figure";
+import { Figure, FigureRow } from "../components/Figure";
 import { Section } from "../components/ui";
 
 const headline = [
@@ -25,6 +25,9 @@ export function Evaluation() {
       </div>
       <FigureRow items={[figures.evalProving, figures.evalScaling]} />
       <FigureRow items={[figures.evalAccuracy, figures.evalLoad]} />
+      <h3 className="sub">Compared with other systems</h3>
+      <Figure item={figures.comparePerformance} />
+      <FigureRow items={[figures.compareProofSize, figures.compareCost]} />
       <div className="table-wrap">
         <table>
           <thead>
