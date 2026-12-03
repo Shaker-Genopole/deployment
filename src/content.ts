@@ -150,7 +150,7 @@ export const figures = {
   pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
   multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
   microservice: fig("microservice", "Microservice architecture", "Microservices.", "Modular application layer."),
-  mcp: fig("mcp", "LLM-agent orchestration through MCP", "MCP orchestration.", "The agent host's MCP client calls the tools of the MCP server zk-sla-edge, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
+  mcp: fig("mcp", "LLM-agent orchestration through MCP", "MCP orchestration.", "The agent host's MCP client calls the tools of the MCP server, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
   agents: [
     fig("agent-monitor", "Deployment monitoring agent", "(a)", "Deployment monitoring agent."),
     fig("agent-orchestrate", "Orchestration agent", "(b)", "Orchestration agent."),
