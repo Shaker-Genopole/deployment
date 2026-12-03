@@ -59,7 +59,7 @@ export interface Partner {
 
 export const project = {
   short: "Smart Intelligent System",
-  title: "Zero-Knowledge SLA Settlement for eHealth IoT",
+  title: "Zero-Knowledge Smart Contracts for Service-Level Agreements in Microservice Healthcare Edge-Cloud AIoT Deployment Applications",
   tagline: "Verifiable, privacy-preserving SLA management for healthcare IoT, from the bedside edge to the cloud.",
   programme: "Shaker Genopole Program 2026",
   tags: ["Edition #19", "HealthTech", "Target: ADVANCE 2027"],
