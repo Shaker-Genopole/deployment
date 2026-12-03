@@ -115,7 +115,7 @@ const sizes: Record<string, [number, number]> = {
   "eval-load": [1800, 778],
   "eval-proving": [1800, 783],
   "eval-scaling": [1800, 762],
-  "layers": [1800, 1217],
+  "layers": [1800, 1249],
   "mcp": [1800, 989],
   "microservice": [1800, 336],
   "multitier": [1600, 1718],
