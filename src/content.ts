@@ -59,20 +59,22 @@ export interface Partner {
 
 export const project = {
   short: "Smart Intelligent System",
-  title: "Zero-Knowledge Smart Contracts for Service-Level Agreements in Microservice-Based Healthcare Edge-to-Cloud IoT Deployments",
+  title: "Zero-Knowledge SLA Settlement for eHealth IoT",
   tagline: "Verifiable, privacy-preserving SLA management for healthcare IoT, from the bedside edge to the cloud.",
   programme: "Shaker Genopole Program 2026",
-  tags: ["Edition #19", "HealthTech", "Target: ESORICS 2027"],
+  tags: ["Edition #19", "HealthTech", "Target: ADVANCE 2027"],
   authors: [
     { name: "Huyen-Trang Le", aff: [1] },
     { name: "Huu-Hung Vuong", aff: [2] },
     { name: "Adnan Imeri", aff: [3] },
-    { name: "Nazim Agoulmine", aff: [3] },
+    { name: "Nazim Agoulmine", aff: [4] },
   ],
+  // Same order and wording as the paper (article/advance/main.tex).
   affiliations: [
-    "Université Paris-Saclay, France",
-    "Hanoi University of Science and Technology (HUST), Vietnam",
-    "IBISC Laboratory, Université Évry Paris-Saclay, France",
+    "LyRIDS Research Centre, ECE Paris, France",
+    "School of ICT, Hanoi University of Science and Technology (HUST), Vietnam",
+    "Luxembourg Institute of Science and Technology (LIST), Luxembourg",
+    "IBISC Laboratory (COSMO), Université d'Évry Paris-Saclay, France",
   ],
   // Replace public/img/hero.jpg to change the hero photo.
   heroPhoto: asset("img/hero.jpg"),
@@ -115,13 +117,14 @@ const sizes: Record<string, [number, number]> = {
   "eval-load": [1800, 778],
   "eval-proving": [1800, 783],
   "eval-scaling": [1800, 762],
-  "layers": [1800, 1249],
-  "mcp": [1800, 989],
+  "layers": [1800, 958],
+  "mcp": [1800, 988],
   "microservice": [1800, 336],
   "multitier": [1600, 1718],
-  "overview": [1327, 1800],
+  "overview": [1800, 1242],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
+  "zk-sequence": [1800, 1046],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
@@ -134,8 +137,9 @@ const fig = (name: string, alt: string, title: string, caption: string): FigureI
 });
 
 export const figures = {
-  overview: fig("overview", "General architecture", "General architecture.", "IoT-based EHR collection (AI agent, MCP, SDN-WISE) and blockchain health data sharing (SLA contract, access-control contract, encrypted files in decentralized storage)."),
-  layers: fig("layers", "Layered architecture over the hospital wards", "Layers.", "User, blockchain, LLM decision-making and edge-to-cloud layers above the ward plan, where virtual ESP32 sensors send data through the ward gateways."),
+  overview: fig("overview", "System overview in four layers", "System overview.", "Edge (IoT data collection), agent (intent orchestration), cloud (proof generation) and decentralized network (SLA management) layers."),
+  layers: fig("layers", "Layered architecture over the hospital wards", "Layers.", "User, decentralized network (blockchain ledger, smart contracts, decentralized storage), LLM decision-making and edge-to-cloud layers above the ward plan, where sensors send data through the ward gateways."),
+  zkSequence: fig("zk-sequence", "zk-SNARK lifecycle sequence diagram", "zk-SNARK lifecycle.", "Two-phase setup (universal powers of tau, then circuit-specific keys), off-chain proving by hospital A's collector, and verification by the smart contract on the blockchain; hospital B sees only the result."),
   architecture: fig("architecture", "System architecture in seven steps", "System.", "Sensors, edge gateway and edge AI in the hospital; ingest, scheduler, queue and prover pool in the cloud; settlement and escrow on chain."),
   deployment: fig("deployment", "AWS deployment", "Deployment on AWS.", "GitHub Actions and Kustomize deliver the services to Amazon EKS, with MongoDB Atlas, Amazon MQ, the Sui testnet and the hospital edge gateways."),
   evalProving: fig("eval-proving", "Proof timings", "Proof cost.", "Witness, proving and verification time for SLA compliance and negotiation proofs."),
@@ -146,7 +150,7 @@ export const figures = {
   pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
   multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
   microservice: fig("microservice", "Microservice architecture", "Microservices.", "Modular application layer."),
-  mcp: fig("mcp", "Multi-agent orchestration through MCP", "MCP orchestration.", "An agent host interprets tasks and calls the monitoring, orchestration, validation and execution engines through the instrument gateway."),
+  mcp: fig("mcp", "LLM-agent orchestration through MCP", "MCP orchestration.", "The agent host's MCP client calls the tools of the MCP server zk-sla-edge, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
   agents: [
     fig("agent-monitor", "Deployment monitoring agent", "(a)", "Deployment monitoring agent."),
     fig("agent-orchestrate", "Orchestration agent", "(b)", "Orchestration agent."),
@@ -273,9 +277,9 @@ export const milestones: { title: string; text: string }[] = [
 ];
 
 export const people: Person[] = [
-  { initials: "HL", photo: asset("team/huyen-trang-le.jpg"), name: "Huyen-Trang Le", role: "Lead researcher", affiliation: "IBISC, ECE × CNAM", orcid: "0009-0004-3738-0235" },
-  { initials: "HV", photo: asset("team/huu-hung-vuong.jpg"), name: "Huu-Hung Vuong", role: "Core developer", affiliation: "BKC, HUST", orcid: "0009-0001-1269-8499" },
-  { initials: "AI", photo: asset("team/adnan-imeri.jpg"), name: "Dr. Adnan Imeri", role: "Supervisor", affiliation: "IBISC, LIST Luxembourg", orcid: "0000-0001-6966-7610" },
+  { initials: "HL", photo: asset("team/huyen-trang-le.jpg"), name: "Huyen-Trang Le", role: "Lead researcher", affiliation: "LyRIDS, ECE Paris", orcid: "0009-0004-3738-0235" },
+  { initials: "HV", photo: asset("team/huu-hung-vuong.jpg"), name: "Huu-Hung Vuong", role: "Core developer", affiliation: "SoICT, HUST", orcid: "0009-0001-1269-8499" },
+  { initials: "AI", photo: asset("team/adnan-imeri.jpg"), name: "Dr. Adnan Imeri", role: "Supervisor", affiliation: "LIST Luxembourg", orcid: "0000-0001-6966-7610" },
   { initials: "NA", photo: asset("team/nazim-agoulmine.jpg"), name: "Prof. Nazim Agoulmine", role: "Supervisor", affiliation: "IBISC, Univ. Évry", orcid: "0000-0002-3461-4284" },
 ];
 
