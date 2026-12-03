@@ -230,6 +230,7 @@ th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--li
 th { background: var(--tint); color: var(--heading); font-size: .8rem; text-transform: uppercase; letter-spacing: .8px; }
 tr:last-child td { border-bottom: 0; }
 tbody tr:hover td { background: #fafcfe; }
+.done { font-weight: 800; color: var(--navy); white-space: nowrap; }
 .tbd { font-size: .75rem; font-weight: 800; color: #8a5a00; background: #fff4d6; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 
 /* ---------- Timeline (Gantt) ---------- */

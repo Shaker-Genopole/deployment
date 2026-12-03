@@ -22,8 +22,10 @@ export interface FigureItem {
 
 export interface Kpi {
   name: string;
-  metric: string;
+  /** Measured value, or what is still to measure. */
+  value: string;
   method: string;
+  measured: boolean;
 }
 
 export interface TimelineEvent {
@@ -88,7 +90,7 @@ export const contributions: Card[] = [
 export const stats: { value: string; label: string }[] = [
   { value: "2", label: "SLA scenarios" },
   { value: "4", label: "architecture layers" },
-  { value: "12", label: "evaluation KPIs" },
+  { value: "0.79 s", label: "proof per SLA period" },
   { value: "13 mo.", label: "Shaker programme" },
 ];
 
@@ -107,7 +109,13 @@ const sizes: Record<string, [number, number]> = {
   "agent-monitor": [1800, 1027],
   "agent-orchestrate": [1800, 1032],
   "agent-validate": [1800, 919],
-  "layers": [1800, 938],
+  "architecture": [1600, 1800],
+  "deployment": [1800, 1679],
+  "eval-accuracy": [1800, 1100],
+  "eval-load": [1800, 778],
+  "eval-proving": [1800, 783],
+  "eval-scaling": [1800, 762],
+  "layers": [1800, 1217],
   "mcp": [1800, 989],
   "microservice": [1800, 336],
   "multitier": [1600, 1718],
@@ -127,7 +135,13 @@ const fig = (name: string, alt: string, title: string, caption: string): FigureI
 
 export const figures = {
   overview: fig("overview", "General architecture", "General architecture.", "IoT-based EHR collection (AI agent, MCP, SDN-WISE) and blockchain health data sharing (SLA contract, access-control contract, encrypted files in decentralized storage)."),
-  layers: fig("layers", "Layered architecture", "Layers.", "User, blockchain, LLM decision-making, and edge-to-cloud computing."),
+  layers: fig("layers", "Layered architecture over the hospital wards", "Layers.", "User, blockchain, LLM decision-making and edge-to-cloud layers above the ward plan, where virtual ESP32 sensors send data through the ward gateways."),
+  architecture: fig("architecture", "System architecture in seven steps", "System.", "Sensors, edge gateway and edge AI in the hospital; ingest, scheduler, queue and prover pool in the cloud; settlement and escrow on chain."),
+  deployment: fig("deployment", "AWS deployment", "Deployment on AWS.", "GitHub Actions and Kustomize deliver the services to Amazon EKS, with MongoDB Atlas, Amazon MQ, the Sui testnet and the hospital edge gateways."),
+  evalProving: fig("eval-proving", "Proof timings", "Proof cost.", "Witness, proving and verification time for SLA compliance and negotiation proofs."),
+  evalAccuracy: fig("eval-accuracy", "Decision agreement", "Decision agreement.", "Share of periods where the proven verdict matches the full-data verdict, across latency bounds."),
+  evalLoad: fig("eval-load", "Broker and ingest load", "Load.", "Queue throughput by consumer count, and ingest p95 latency by concurrent clients."),
+  evalScaling: fig("eval-scaling", "Prover pool scaling", "Prover pool.", "Periods proven per minute and latency for 1 to 16 workers on one 16-thread host."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
   pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
   multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
@@ -140,6 +154,13 @@ export const figures = {
     fig("agent-execute", "Plan execution agent", "(d)", "Plan execution agent."),
   ],
 };
+
+export const components: Card[] = [
+  { icon: "📡", title: "Virtual ESP32 edge", text: "Simulated ward sensors and gateways stream vital signs; an MCP server lets agents query and steer them.", accent: "sky" },
+  { icon: "☁️", title: "AWS IoT Core bridge", text: "Device provisioning, SLA shadows and presence for every sensor and gateway.", accent: "blue" },
+  { icon: "🔏", title: "Evidence oracle", text: "The gateway attests each period's commitment on chain before any proof can settle it.", accent: "plum" },
+  { icon: "⚙️", title: "Amazon EKS and MQ", text: "Autoscaled gateway, ingest and prover pool, with Amazon MQ queues and MongoDB Atlas.", accent: "navy" },
+];
 
 export const layers: Card[] = [
   { title: "Edge layer", text: "Pre-processing, compressed AI inference, emergency detection (falls, abnormal ECG), and resource-aware control of battery, energy and failures.", accent: "sky" },
@@ -155,18 +176,20 @@ export const agentSteps: { title: string; text: string }[] = [
 ];
 
 export const kpis: Kpi[] = [
-  { name: "Authorization decision time", metric: "median (s)", method: "Processing time of an access decision" },
-  { name: "Integrity verification", metric: "% success", method: "On-chain digest vs. downloaded file hash" },
-  { name: "Unauthorized access incidents", metric: "count", method: "Failed or unauthorized access attempts" },
-  { name: "Resource usage", metric: "% CPU", method: "CPU usage until task completion" },
-  { name: "Concurrent requests", metric: "% accepted", method: "Authorized requests served under load" },
-  { name: "ZKP proof generation time", metric: "median (ms)", method: "Prover time per proof" },
-  { name: "ZKP verification time", metric: "median (ms)", method: "Verifier time per proof" },
-  { name: "Proof size", metric: "bytes", method: "Serialized proof stored off-chain" },
-  { name: "SLA compliance rate", metric: "% success", method: "Requests completed within SLA targets" },
-  { name: "End-to-end latency", metric: "median (s)", method: "Submission to final verification" },
-  { name: "Transaction cost", metric: "fee / tx", method: "Average on-chain fee per transaction" },
-  { name: "Edge energy consumption", metric: "J / Wh", method: "Edge computation and communication" },
+  { name: "Proof generation time", value: "789 ms mean, p95 1.05 s", method: "140 SLA-period proofs on one laptop", measured: true },
+  { name: "Verification time", value: "17 ms", method: "Verifier time per proof", measured: true },
+  { name: "Proof size", value: "192 B", method: "Serialized proof, constant per period", measured: true },
+  { name: "Negotiation proof", value: "150 ms, 72/72 valid", method: "Hidden-offer checks against consumer minimums", measured: true },
+  { name: "Soundness", value: "128/128 refused", method: "Periods that break the SLA cannot be proven compliant", measured: true },
+  { name: "Tamper resistance", value: "560/560 rejected", method: "Altered thresholds, commitments and verdicts", measured: true },
+  { name: "SLA decision agreement", value: "88.8 % (238/268)", method: "Proven verdict vs. full-data verdict on public IoT traces", measured: true },
+  { name: "Broker throughput", value: "≈ 800k readings/s", method: "Message queue with 2 to 8 consumers", measured: true },
+  { name: "Telemetry ingest", value: "≈ 1,000 req/s", method: "≈ 50k readings/s on one database node", measured: true },
+  { name: "Prover pool", value: "92–111 periods/min", method: "1 to 16 workers on one 16-thread host", measured: true },
+  { name: "Transaction cost", value: "next", method: "Gas per attestation and settlement on Sui testnet", measured: false },
+  { name: "Settlement latency", value: "next", method: "Period end to on-chain settlement", measured: false },
+  { name: "Edge energy consumption", value: "next", method: "ESP32 computation and communication", measured: false },
+  { name: "Authorization decision time", value: "next", method: "Access decision by the agent layer", measured: false },
 ];
 
 export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
