@@ -81,6 +81,7 @@ export const project = {
   heroPhotoAlt: "Genopole campus in Évry-Courcouronnes",
   shakerUrl: "https://genopole.agorize.com/en/challenges/shaker-19",
   repoUrl: "https://github.com/Shaker-Genopole/deployment",
+  codeUrl: "https://github.com/Shaker-Genopole",
 };
 
 export const contributions: Card[] = [
@@ -172,10 +173,39 @@ export const components: Card[] = [
   { icon: "⚙️", title: "Amazon EKS and MQ", text: "Autoscaled gateway, ingest and prover pool, with Amazon MQ queues and MongoDB Atlas.", accent: "navy" },
 ];
 
+// Article Sec. "Architecture and Implementation" (article/advance/main.tex), one card per paragraph.
 export const layers: Card[] = [
-  { title: "Edge layer", text: "Pre-processing, compressed AI inference, emergency detection (falls, abnormal ECG), and resource-aware control of battery, energy and failures.", accent: "sky" },
-  { title: "Cloud layer", text: "Aggregation across edge nodes, large-model training and redeployment, credential and configuration monitoring, CrewAI agent management.", accent: "navy" },
-  { title: "Application layer", text: "Dockerized microservices: web and mobile clients, API gateway, scheduling, messaging, and storage over HTTP and WebSocket.", accent: "blue" },
+  {
+    title: "Edge layer",
+    text: "Gateways pre-process vital signs, run an int8-quantised ECG beat classifier, apply vital-sign rules, adapt sampling to battery level, and store and forward batches when the uplink drops. Each batch carries only pseudonyms.",
+    accent: "sky",
+  },
+  {
+    title: "Cloud microservices",
+    text: "API gateway, telemetry ingest (latency measured, raw identifiers rejected), scheduler, horizontally scaled prover workers, chain indexer, and the evidence oracle that attests each period's commitment on chain.",
+    accent: "navy",
+  },
+  {
+    title: "Device management on AWS IoT Core",
+    text: "Each sensor is an AWS IoT thing with its own X.509 certificate. SLA terms live in a Device Shadow; presence events give the availability input and are archived for audit.",
+    accent: "blue",
+  },
+  {
+    title: "LLM-agent orchestration",
+    text: "Staff state intents; monitoring, orchestration, plan-validation and execution agents act only through the tools of one MCP server, and each intent leaves a trace of status, plan, validation and executed request.",
+    accent: "plum",
+  },
+];
+
+/** The seven steps of one SLA period, as numbered in the article. */
+export const periodSteps: string[] = [
+  "Sensors stream vital signs to the gateway.",
+  "The gateway's edge model classifies ECG beats and flags anomalies.",
+  "Pseudonymised, signed batches reach ingest, which measures sensor-to-cloud latency.",
+  "The scheduler queues each finished period.",
+  "A prover worker checks the period and proves Relation 1.",
+  "The proof is verified natively on Sui.",
+  "The smart contract releases the reward, or the hospital claims the penalty after the grace window.",
 ];
 
 export const agentSteps: { title: string; text: string }[] = [
@@ -185,21 +215,35 @@ export const agentSteps: { title: string; text: string }[] = [
   { title: "Execute", text: "“Request camera stream from esp32-007” becomes an authorized GET /camera/stream call." },
 ];
 
+/** The implemented crew (services/edge/zk_sla_edge/agents.py): one role per stage, least privilege per role. */
+export const agentCrew: { role: string; kind: string; tools: string; output: string }[] = [
+  { role: "Monitor", kind: "Claude agent", tools: "list_devices, device_capability, read_sensor, sla_status, device_availability", output: "A factual report of devices, battery, faults and SLA compliance" },
+  { role: "Orchestrate", kind: "Claude agent", tools: "list_devices, device_capability, sleep_impact, submit_plan", output: "A typed plan of device steps, each with its reason" },
+  { role: "Validate", kind: "Claude agent", tools: "sla_status, device_availability, device_capability, sleep_impact, submit_verdict", output: "Approved steps, and a reason for each rejected one" },
+  { role: "Execute", kind: "Plain code", tools: "set_sleep, approved steps only", output: "The executed requests, recorded for the SLA evidence" },
+];
+
+// The article's KPI table first, in its order (article/advance/main.tex, tab:kpi), then the other measurements it reports.
 export const kpis: Kpi[] = [
-  { name: "Proof generation time", value: "789 ms mean, p95 1.05 s", method: "140 SLA-period proofs on one laptop", measured: true },
-  { name: "Verification time", value: "17 ms", method: "Verifier time per proof", measured: true },
-  { name: "Proof size", value: "192 B", method: "Serialized proof, constant per period", measured: true },
-  { name: "Negotiation proof", value: "150 ms, 72/72 valid", method: "Hidden-offer checks against consumer minimums", measured: true },
-  { name: "Soundness", value: "128/128 refused", method: "Periods that break the SLA cannot be proven compliant", measured: true },
-  { name: "Tamper resistance", value: "560/560 rejected", method: "Altered thresholds, commitments and verdicts", measured: true },
-  { name: "SLA decision agreement", value: "88.8 % (238/268)", method: "Proven verdict vs. full-data verdict on public IoT traces", measured: true },
-  { name: "Broker throughput", value: "≈ 800k readings/s", method: "Message queue with 2 to 8 consumers", measured: true },
-  { name: "Telemetry ingest", value: "≈ 1,000 req/s", method: "≈ 50k readings/s on one database node", measured: true },
-  { name: "Prover pool", value: "92–111 periods/min", method: "1 to 16 workers on one 16-thread host", measured: true },
-  { name: "Transaction cost", value: "next", method: "Gas per attestation and settlement on Sui testnet", measured: false },
-  { name: "Settlement latency", value: "next", method: "Period end to on-chain settlement", measured: false },
-  { name: "Edge energy consumption", value: "next", method: "ESP32 computation and communication", measured: false },
-  { name: "Authorization decision time", value: "next", method: "Access decision by the agent layer", measured: false },
+  { name: "Proof generation time", value: "789 ms mean, p95 1.05 s", method: "Prover wall clock per period, 140 compliance proofs", measured: true },
+  { name: "On-chain verification", value: "next", method: "Gas of submit_proof on the Sui testnet (SUI/tx)", measured: false },
+  { name: "Proof size", value: "192 B", method: "Serialised proof, constant per period", measured: true },
+  { name: "End-to-end latency", value: "next", method: "Period end to settlement event", measured: false },
+  { name: "SLA decision accuracy", value: "88.8 % (238/268)", method: "Proven verdict vs. full-data ground truth on public IoT traces", measured: true },
+  { name: "Tamper detection", value: "560/560 rejected", method: "Altered thresholds, commitments and verdicts", measured: true },
+  { name: "Prover throughput", value: "92–111 periods/min", method: "1 to 16 workers on one 16-thread host", measured: true },
+  { name: "Edge energy", value: "next", method: "Per batch, compute and radio", measured: false },
+  { name: "Verification time", value: "17 ms", method: "Off-chain verifier time per proof", measured: true },
+  { name: "Soundness", value: "128/128 refused", method: "Violated periods cannot be proven compliant", measured: true },
+  { name: "Negotiation proof", value: "150 ms, 72/72 valid", method: "Sealed offers checked against the hospital's minimums", measured: true },
+  { name: "Broker throughput", value: "368k → ≈ 800k readings/s", method: "One RabbitMQ queue, one consumer → two or more (p50 0.19 s)", measured: true },
+  { name: "Telemetry ingest", value: "≈ 1,000 req/s", method: "≈ 50k readings/s per replica, no errors up to 512 clients", measured: true },
+];
+
+/** Circuit size and cost per relation (article Table "Circuit size and cost"). */
+export const relations = [
+  { name: "Compliance", r1cs: "10,909", prove: "789", size: "192", ok: "140/140" },
+  { name: "Negotiation", r1cs: "1,037", prove: "150", size: "192", ok: "72/72" },
 ];
 
 export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
