@@ -152,8 +152,8 @@ export function App() {
           </div>
           <div>
             <p>
-              Campus photo: Plindenbaum, “Centre National de Génotypage”, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Centre_National_de_Genotypage.jpg">Wikimedia Commons</a>; cropped.
+              Campus photo: Genopole building in Évry-Courcouronnes, via{" "}
+              <a href="https://mesinfos.fr/content/articles/009/A180009/initial-genopole-evry-courcouronnes-start-ups.jpg">mesinfos.fr</a>; cropped.
             </p>
             <p>Logos belong to their respective institutions.</p>
           </div>
