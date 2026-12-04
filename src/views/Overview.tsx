@@ -19,7 +19,7 @@ export function Overview() {
         </p>
         <p>
           We place <b>zero-knowledge SLA smart contracts</b> between providers and consumers on a blockchain. The provider proves that the agreed quality of
-          service held over measured telemetry, without revealing the telemetry itself; the contract then applies the agreed penalty or incentive. An LLM-agent layer turns the natural-language intents of medical staff into device actions through the{" "}
+          service held over measured telemetry, without revealing the telemetry itself; the contract then applies the agreed penalty or incentive. AI agents for SLA management turn the natural-language intents of medical staff into device actions through the{" "}
           <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP), and every intent leaves the traceable record that the proofs are built on.
         </p>
         <div className="stats">

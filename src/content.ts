@@ -113,19 +113,20 @@ const sizes: Record<string, [number, number]> = {
   "agent-orchestrate": [1800, 1032],
   "agent-validate": [1800, 919],
   "architecture": [1600, 1800],
-  "compare-onchain-cost": [1261, 733],
-  "compare-performance": [1974, 609],
-  "compare-proof-size": [1262, 683],
+  "compare-onchain-cost": [950, 568],
+  "compare-performance": [2030, 463],
+  "compare-sla-systems": [2040, 536],
+  "compare-proof-size": [958, 506],
   "deployment": [1800, 1679],
-  "eval-accuracy": [1800, 1100],
-  "eval-load": [1800, 778],
-  "eval-proving": [1800, 783],
-  "eval-scaling": [1800, 762],
+  "eval-accuracy": [955, 516],
+  "eval-load": [955, 477],
+  "eval-proving": [956, 506],
+  "eval-scaling": [959, 478],
   "layers": [1800, 1188],
   "mcp": [1800, 1046],
   "microservice": [1800, 336],
   "multitier": [1600, 1718],
-  "overview": [1800, 1289],
+  "overview": [1800, 1291],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
   "zk-sequence": [1800, 1047],
@@ -141,28 +142,29 @@ const fig = (name: string, alt: string, title: string, caption: string): FigureI
 });
 
 export const figures = {
-  overview: fig("overview", "System overview in four layers", "System overview.", "Edge (IoT data collection), agent (intent orchestration), cloud (proof generation) and decentralized network (SLA management) layers."),
-  layers: fig("layers", "Layered architecture over the hospital wards", "Layers.", "User, decentralized network (blockchain ledger, smart contracts, decentralized storage), LLM decision-making and edge-to-cloud layers above the ward plan, where sensors send data through the ward gateways."),
+  overview: fig("overview", "System overview in four layers", "System overview.", "Edge (IoT data collection), agent (SLA feedback loop), cloud (proof generation) and decentralized network (SLA management) layers."),
+  layers: fig("layers", "Layered architecture over the hospital wards", "Layers.", "User, decentralized network (blockchain ledger, smart contracts, decentralized storage), AI agents for SLA management (Sense, Control, Verify, Actuate) and edge-to-cloud layers above the ward plan, where sensors send data through the ward gateways."),
   zkSequence: fig("zk-sequence", "zk-SNARK lifecycle sequence diagram", "zk-SNARK lifecycle.", "Two-phase setup (universal powers of tau, then circuit-specific keys), off-chain proving by hospital A's collector, and verification by the smart contract on the blockchain; hospital B sees only the result."),
   architecture: fig("architecture", "System architecture in seven steps", "System.", "Sensors, edge gateway and edge AI in the hospital; ingest, scheduler, queue and prover pool in the cloud; settlement and escrow on chain."),
   deployment: fig("deployment", "AWS deployment", "Deployment on AWS.", "GitHub Actions and Kustomize deliver the services to Amazon EKS, with MongoDB Atlas, Amazon MQ, the Sui testnet and the hospital edge gateways."),
-  evalProving: fig("eval-proving", "Proof timings", "Proof cost.", "Witness, proving and verification time for SLA compliance and negotiation proofs."),
+  evalProving: fig("eval-proving", "Proof timings", "Proof cost.", "Witness, proving and verifying time per proof in the two phases: SLA verification (140 proofs) and negotiation (72 proofs)."),
   evalAccuracy: fig("eval-accuracy", "Decision agreement", "Decision agreement.", "Share of periods where the proven verdict matches the full-data verdict, across latency bounds."),
   evalLoad: fig("eval-load", "Broker and ingest load", "Load.", "Queue throughput by consumer count, and ingest p95 latency by concurrent clients."),
   comparePerformance: fig("compare-performance", "Proof generation and verification compared with other systems", "Against other systems.", "Witness generation, proving and verification time of ZK-SLA and zk-IoT (Ramezan & Meamari, ICBC 2024). zk-IoT does not report witness generation."),
   compareProofSize: fig("compare-proof-size", "Proof size compared with other proof systems", "Proof size.", "The 192 B proof of ZK-SLA against other proof constructions and the ≈2 KB range proofs of Yang25; PLONK and Marlin sizes are derived from their element counts."),
-  compareCost: fig("compare-onchain-cost", "Gas per on-chain SLA operation on Ethereum", "Cost per on-chain SLA operation.", "BC-DApp breach and penalty calls, the Zhou21 SLA contract, the Luong22 verifier and a Groth16 BN254 verifier, at ETH $1,900 and 1 gwei. The cost of ZK-SLA on Sui is still to measure."),
+  compareCost: fig("compare-onchain-cost", "Gas per on-chain SLA operation on Ethereum", "Cost per on-chain SLA operation.", "Gas per on-chain SLA operation: PoM, BC-DApp, an Ethereum Groth16 verifier, Luong22 and Zhou21, at 1 gwei and ETH $1,900. ZK-SLA's cost on Sui is still to be measured."),
+  compareSla: fig("compare-sla-systems", "Compared with SLA-on-blockchain systems", "SLA systems.", "(a) Time to an SLA verdict: PoM 238 s from violation report to compensation, Alzubaidi23 3.5 s compliance check over 10k records, Khan22 3–27 s miner pickup, ZK-SLA 0.85 s off-chain proof pipeline. (b) On-chain bytes per reading: Khan22 578 B plaintext, ZK-SLA 13 B (one proof per 32 readings). (c) Readings settled per second; Khan22's value is computed, not measured."),
   evalScaling: fig("eval-scaling", "Prover pool scaling", "Prover pool.", "Periods proven per minute and latency for 1 to 16 workers on one 16-thread host."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
   pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
   multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
   microservice: fig("microservice", "Microservice architecture", "Microservices.", "Modular application layer."),
-  mcp: fig("mcp", "LLM-agent orchestration through MCP", "MCP orchestration.", "The agent host's MCP client calls the tools of the MCP server, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
+  mcp: fig("mcp", "AI agents for SLA management through MCP", "AI agents through MCP.", "The agents' MCP client calls the tools of the MCP server, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
   agents: [
-    fig("agent-monitor", "Deployment monitoring agent", "(a)", "Deployment monitoring agent."),
-    fig("agent-orchestrate", "Orchestration agent", "(b)", "Orchestration agent."),
-    fig("agent-validate", "Plan validation agent", "(c)", "Plan validation agent."),
-    fig("agent-execute", "Plan execution agent", "(d)", "Plan execution agent."),
+    fig("agent-monitor", "Sense: deployment monitoring agent", "(a)", "Sense: deployment monitoring agent."),
+    fig("agent-orchestrate", "Control: orchestration agent", "(b)", "Control: orchestration agent."),
+    fig("agent-validate", "Verify: plan validation agent", "(c)", "Verify: plan validation agent."),
+    fig("agent-execute", "Actuate: plan execution", "(d)", "Actuate: plan execution in the virtual simulated ward."),
   ],
 };
 
@@ -191,8 +193,8 @@ export const layers: Card[] = [
     accent: "blue",
   },
   {
-    title: "LLM-agent orchestration",
-    text: "Staff state intents; monitoring, orchestration, plan-validation and execution agents act only through the tools of one MCP server, and each intent leaves a trace of status, plan, validation and executed request.",
+    title: "AI agents for SLA management",
+    text: "Staff state intents; Sense, Control and Verify agents and the Actuate stage run a feedback control loop through the tools of one MCP server, and each round leaves a trace of measurement, plan, verdict and actuation.",
     accent: "plum",
   },
 ];
@@ -209,18 +211,18 @@ export const periodSteps: string[] = [
 ];
 
 export const agentSteps: { title: string; text: string }[] = [
-  { title: "Monitor", text: "A nurse asks which corridor devices can stream video. The monitoring agent returns status, location, services and battery for each device." },
-  { title: "Orchestrate", text: "The orchestration agent builds a plan from that status: devices, services, and the activation algorithm." },
-  { title: "Validate", text: "Energy, transmission and security agents check the plan, e.g. lower sampling to 30 Hz and deny esp32-004 to nurse-007." },
-  { title: "Execute", text: "“Request camera stream from esp32-007” becomes an authorized GET /camera/stream call." },
+  { title: "Sense", text: "A nurse asks which corridor devices can stream video. The sensing agent measures status, location, services and battery for each device." },
+  { title: "Control", text: "The control agent compares that measurement with the intent and the SLA terms, and builds a corrective plan: devices, services, and the activation algorithm." },
+  { title: "Verify", text: "The verification agent checks each step against the SLA before it acts, e.g. lower sampling to 30 Hz and deny esp32-004 to nurse-007." },
+  { title: "Actuate", text: "“Request camera stream from esp32-007” becomes an authorized GET /camera/stream call in the virtual simulated ward; Sense then measures again." },
 ];
 
-/** The implemented crew (services/edge/zk_sla_edge/agents.py): one role per stage, least privilege per role. */
+/** The implemented crew (services/edge/zk_sla_edge/agents.py): one element of the feedback control loop per role, least privilege per role. */
 export const agentCrew: { role: string; kind: string; tools: string; output: string }[] = [
-  { role: "Monitor", kind: "Claude agent", tools: "list_devices, device_capability, read_sensor, sla_status, device_availability", output: "A factual report of devices, battery, faults and SLA compliance" },
-  { role: "Orchestrate", kind: "Claude agent", tools: "list_devices, device_capability, sleep_impact, submit_plan", output: "A typed plan of device steps, each with its reason" },
-  { role: "Validate", kind: "Claude agent", tools: "sla_status, device_availability, device_capability, sleep_impact, submit_verdict", output: "Approved steps, and a reason for each rejected one" },
-  { role: "Execute", kind: "Plain code", tools: "set_sleep, approved steps only", output: "The executed requests, recorded for the SLA evidence" },
+  { role: "Sense", kind: "AI agent", tools: "list_devices, device_capability, read_sensor, sla_status, device_availability", output: "The measurement: devices, battery, faults and SLA compliance" },
+  { role: "Control", kind: "AI agent", tools: "list_devices, device_capability, sleep_impact, submit_plan", output: "The smallest corrective plan of typed device steps, or none when no error remains" },
+  { role: "Verify", kind: "AI agent", tools: "sla_status, device_availability, device_capability, sleep_impact, submit_verdict", output: "Approved steps, and a reason for each rejected one" },
+  { role: "Actuate", kind: "Virtual simulated environment", tools: "set_sleep, verified steps only", output: "The actuated requests, recorded for the SLA evidence and fed back to Sense" },
 ];
 
 // The article's KPI table first, in its order (article/advance/main.tex, tab:kpi), then the other measurements it reports.
@@ -240,9 +242,9 @@ export const kpis: Kpi[] = [
   { name: "Telemetry ingest", value: "≈ 1,000 req/s", method: "≈ 50k readings/s per replica, no errors up to 512 clients", measured: true },
 ];
 
-/** Circuit size and cost per relation (article Table "Circuit size and cost"). */
+/** Circuit size and cost per phase (article Table "Circuit size and cost"): SLA verification proves Relation 1, negotiation Relation 2. */
 export const relations = [
-  { name: "Compliance", r1cs: "10,909", prove: "789", size: "192", ok: "140/140" },
+  { name: "SLA verification", r1cs: "10,909", prove: "789", size: "192", ok: "140/140" },
   { name: "Negotiation", r1cs: "1,037", prove: "150", size: "192", ok: "72/72" },
 ];
 

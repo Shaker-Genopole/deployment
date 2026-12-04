@@ -23,12 +23,12 @@ export function Evaluation() {
           </div>
         ))}
       </div>
-      <h3 className="sub">Circuit size and cost per relation</h3>
+      <h3 className="sub">Circuit size and cost per phase</h3>
       <div className="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Relation</th>
+              <th>Phase</th>
               <th>R1CS constraints</th>
               <th>Prove (ms)</th>
               <th>Size (B)</th>
@@ -59,6 +59,7 @@ export function Evaluation() {
       <h3 className="sub">Compared with other systems</h3>
       <Figure item={figures.comparePerformance} />
       <FigureRow items={[figures.compareProofSize, figures.compareCost]} />
+      <Figure item={figures.compareSla} />
       <p>
         A compliance proof takes 789 ms to prove and 17 ms to verify, in the range of zk-IoT's proofs (694 and 777 ms, 19 and 22 ms). At 192 B it is smaller
         than the universal-setup alternatives (624 B and 880 B) and the ≈ 2 KB range proofs of Yang et al. On Ethereum, a verifier with eight public inputs

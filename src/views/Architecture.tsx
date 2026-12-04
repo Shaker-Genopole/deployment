@@ -6,7 +6,7 @@ import { Section, Tile } from "../components/ui";
 export function Architecture() {
   return (
     <>
-      <Section title="Architecture" lede="Users, blockchain, LLM decision making, and edge-to-cloud computing over the hospital's ESP32-based devices.">
+      <Section title="Architecture" lede="Users, blockchain, AI agents for SLA management, and edge-to-cloud computing over the hospital's ESP32-based devices.">
         <Figure item={figures.layers} />
         <h3 className="sub">One SLA period in seven steps</h3>
         <div className="split">
@@ -19,7 +19,7 @@ export function Architecture() {
         </div>
       </Section>
 
-      <Section title="Implementation" lede="Dockerised edge-cloud microservices, device management on AWS IoT Core, and LLM agents that act on devices through MCP.">
+      <Section title="Implementation" lede="Dockerised edge-cloud microservices, device management on AWS IoT Core, and AI agents for SLA management that act on devices through MCP.">
         <div className="grid g4">
           {layers.map((c) => (
             <Tile key={c.title} card={c} />
