@@ -62,7 +62,6 @@ export function DemoVideos() {
           </ol>
         </div>
       </div>
-      <p className="demo-note">Click a step to jump to it.</p>
     </div>
   );
 }
