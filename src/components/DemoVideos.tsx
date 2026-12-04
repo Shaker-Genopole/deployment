@@ -62,10 +62,7 @@ export function DemoVideos() {
           </ol>
         </div>
       </div>
-      <p className="demo-note">
-        Screen recordings of the verification console in its offline demo mode, about {Math.round(demos.reduce((a, d) => a + d.duration, 0) / 60)}{" "}
-        minutes in all. Click a step to jump to it.
-      </p>
+      <p className="demo-note">Click a step to jump to it.</p>
     </div>
   );
 }
