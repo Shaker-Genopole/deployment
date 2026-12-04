@@ -1,9 +1,16 @@
 import { contributions, hiddenData, milestones, problems, project, stats } from "../content";
+import { DemoVideos } from "../components/DemoVideos";
 import { Section, Tile } from "../components/ui";
 
 export function Overview() {
   return (
     <>
+      <div id="demo">
+        <Section title="Demo" lede="Seven use cases over the life of one agreement, from choosing a provider to a private audit.">
+          <DemoVideos />
+        </Section>
+      </div>
+
       <Section title="Overview" lede="Verifiable quality of service for medical IoT, without revealing patients, devices, or deployment topology.">
         <p>
           Medical IoT devices continuously feed Electronic Health Records (EHRs), and hospitals depend on service-level agreements (SLAs) to guarantee

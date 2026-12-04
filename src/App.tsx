@@ -15,6 +15,11 @@ const views: Record<RouteId, ComponentType> = {
   team: lazy(() => import("./views/Team").then((m) => ({ default: m.Team }))),
 };
 
+/** The Demo button: open the overview and scroll to the recorded walkthroughs. */
+function showDemo() {
+  window.setTimeout(() => document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" }), 120);
+}
+
 export function App() {
   const route = useRoute();
   const navRef = useRef<HTMLElement>(null);
@@ -84,11 +89,23 @@ export function App() {
                 ))}
               </div>
               <div className="btn-row">
-                <a className="btn primary" href={href("timeline")}>
-                  Project timeline
+                <a className="btn primary" href={href("overview")} onClick={showDemo}>
+                  <svg className="ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
+                  </svg>
+                  Demo
                 </a>
                 <a className="btn ghost" href={href("research")}>
-                  Explore the research
+                  <svg className="ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 12h8v1.5H9zm0 4h8v1.5H9z" />
+                  </svg>
+                  Paper
+                </a>
+                <a className="btn ghost" href={project.codeUrl}>
+                  <svg className="ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M8.6 16.6 4 12l4.6-4.6L10 8.8 6.8 12l3.2 3.2zm6.8 0L14 15.2l3.2-3.2L14 8.8l1.4-1.4L20 12z" />
+                  </svg>
+                  Code
                 </a>
               </div>
             </div>

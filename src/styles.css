@@ -352,3 +352,28 @@ footer p { margin: 0 0 4px; }
   .carousel-stage { --stage-h: 260px; }
   .carousel-caption { padding: 14px 0 0; }
 }
+
+/* ---- demo videos (layout after the LLMThings project page) ---- */
+.demo-tabs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+.demo-tabs button { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .9rem; color: var(--blue); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px 7px 8px; cursor: pointer; }
+.demo-tabs button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.demo-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--blue); font-size: .75rem; }
+.demo-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.demo-stage video { width: 100%; aspect-ratio: 16 / 10; background: #0f172a; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+.demo-side h3 { margin: 0 0 6px; color: var(--heading); font-size: 1.1rem; line-height: 1.35; }
+.demo-side > p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+.demo-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.demo-steps button { width: 100%; text-align: left; font: inherit; font-size: .86rem; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 10px; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; color: var(--navy); }
+.demo-steps button span:last-child { grid-column: 2; color: var(--muted); }
+.demo-steps li.active button { border-left-color: var(--sky); background: var(--tint); }
+.demo-time { font-variant-numeric: tabular-nums; color: var(--sky); font-weight: 700; }
+.demo-note { color: var(--muted); font-size: .85rem; }
+@media (max-width: 860px) { .demo-stage { grid-template-columns: 1fr; } }
+
+/* hero links: Paper / Demo / Code, as on project pages */
+.btn .ico-sm { width: 18px; height: 18px; flex: none; }
+#demo { scroll-margin-top: 72px; }
+.period-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; counter-reset: none; }
+.period-steps li::marker { color: var(--sky); font-weight: 800; }
+.cmd { background: var(--navy); color: #e8f1f8; border-radius: var(--radius); padding: 12px 16px; overflow-x: auto; font-size: .85rem; margin: 0; }
+td code { font-size: .8rem; color: var(--blue); white-space: normal; }
