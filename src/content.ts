@@ -127,7 +127,7 @@ const sizes: Record<string, [number, number]> = {
   "overview": [1800, 1259],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
-  "zk-sequence": [1800, 1046],
+  "zk-sequence": [1800, 1047],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
