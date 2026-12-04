@@ -124,7 +124,7 @@ const sizes: Record<string, [number, number]> = {
   "mcp": [1800, 1046],
   "microservice": [1800, 336],
   "multitier": [1600, 1718],
-  "overview": [1800, 1259],
+  "overview": [1800, 1289],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
   "zk-sequence": [1800, 1047],
