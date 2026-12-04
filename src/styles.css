@@ -354,22 +354,17 @@ footer p { margin: 0 0 4px; }
 }
 
 /* ---- demo videos (layout after the LLMThings project page) ---- */
-/* wide screens: use cases on the left, video in the middle, script on the right (as tall as the video) */
-.demo { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 20px; align-items: start; }
-.demo-tabs { list-style: none; display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; }
-.demo-tabs button { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .9rem; color: var(--blue); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px 7px 8px; cursor: pointer; width: 100%; text-align: left; white-space: nowrap; }
+/* two columns: use cases above the video on the left, the script on the right, as tall as the left column */
+.demo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "tabs side" "video side"; gap: 14px 24px; }
+.demo-tabs { grid-area: tabs; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.demo-tabs button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: .82rem; color: var(--blue); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; cursor: pointer; white-space: nowrap; }
 .demo-tabs button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-.demo-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--blue); font-size: .75rem; }
-.demo-stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
-.demo-stage video { width: 100%; aspect-ratio: 16 / 10; background: #0f172a; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
-.demo-side { min-width: 0; overflow-wrap: anywhere; height: 0; min-height: 100%; overflow-y: auto; padding-right: 4px; }
-@media (max-width: 1100px) {
-  .demo { grid-template-columns: minmax(0, 1fr); }
-  .demo-tabs { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  .demo-tabs button { width: auto; }
-}
+.demo-num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--blue); font-size: .72rem; }
+.demo-stage { display: contents; }
+.demo-stage video { grid-area: video; width: 100%; aspect-ratio: 16 / 10; background: #0f172a; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+.demo-side { grid-area: side; min-width: 0; overflow-wrap: anywhere; height: 0; min-height: 100%; overflow-y: auto; padding-right: 4px; }
 @media (max-width: 860px) {
-  .demo-stage { grid-template-columns: minmax(0, 1fr); }
+  .demo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "video" "side"; }
   .demo-side { height: auto; min-height: 0; overflow: visible; }
 }
 .demo-side h3 { margin: 0 0 6px; color: var(--heading); font-size: 1.1rem; line-height: 1.35; }
