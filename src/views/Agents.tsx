@@ -59,7 +59,7 @@ export function Agents() {
         </table>
       </div>
       <pre className="cmd">
-        <code>zk-sla-agents "Bed 03 sleeps until 06:00: save battery on the sensors the SLA allows"</code>
+        <code>ai-agents "Bed 03 sleeps until 06:00: save battery on the sensors the SLA allows"</code>
       </pre>
       <p className="callout">
         Each round of the loop yields a chain of measurement, plan, verdict and actuated request. These measurements (latency, availability, sampling rate)
