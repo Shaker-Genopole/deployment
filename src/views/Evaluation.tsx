@@ -56,6 +56,14 @@ export function Evaluation() {
       </div>
       <FigureRow items={[figures.evalProving, figures.evalScaling]} />
       <Figure item={figures.evalAccuracy} />
+      <h3 className="sub">Device circuits for the AI agents</h3>
+      <p>
+        Four smaller circuits let an AI agent or a third-party device API check a device without seeing the deployment: the device lies in
+        a committed ward zone, its IP address is on the hospital's allowlist, a camera sustained 720 Mbps in 95 % of its windows, and the
+        agent holds a scoped, single-use credential for the action. With 1,312 to 6,131 constraints they prove in 178 to 496 ms and verify
+        in about 19 ms. Sixteen worker processes gain at most 1.7×, because one snarkjs proof already uses every thread.
+      </p>
+      <Figure item={figures.deviceCircuits} />
       <h3 className="sub">Compared with other systems</h3>
       <FigureRow items={[figures.compareProofSize, figures.compareCost]} />
       <Figure item={figures.compareSla} />
