@@ -93,7 +93,7 @@ export const contributions: Card[] = [
 export const stats: { value: string; label: string }[] = [
   { value: "2", label: "SLA scenarios" },
   { value: "4", label: "architecture layers" },
-  { value: "0.79 s", label: "proof per SLA period" },
+  { value: "0.74 s", label: "proof per SLA period" },
   { value: "13 mo.", label: "Shaker programme" },
 ];
 
@@ -120,7 +120,7 @@ const sizes: Record<string, [number, number]> = {
   "deployment": [1800, 1679],
   "eval-accuracy": [955, 516],
   "eval-load": [955, 477],
-  "eval-proving": [956, 506],
+  "eval-proving": [2034, 965],
   "eval-scaling": [959, 478],
   "layers": [1800, 1188],
   "mcp": [1800, 1046],
@@ -129,7 +129,7 @@ const sizes: Record<string, [number, number]> = {
   "overview": [1800, 1291],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
-  "zk-sequence": [1800, 1047],
+  "zk-sequence": [4188, 2594],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
@@ -153,7 +153,7 @@ export const figures = {
   comparePerformance: fig("compare-performance", "Proof generation and verification compared with other systems", "Against other systems.", "Witness generation, proving and verification time of ZK-SLA and zk-IoT (Ramezan & Meamari, ICBC 2024). zk-IoT does not report witness generation."),
   compareProofSize: fig("compare-proof-size", "Proof size compared with other proof systems", "Proof size.", "The 192 B proof of ZK-SLA against other proof constructions and the ≈2 KB range proofs of Yang25; PLONK and Marlin sizes are derived from their element counts."),
   compareCost: fig("compare-onchain-cost", "Gas per on-chain SLA operation on Ethereum", "Cost per on-chain SLA operation.", "Gas per on-chain SLA operation: PoM, BC-DApp, an Ethereum Groth16 verifier, Luong22 and Zhou21, at 1 gwei and ETH $1,900. ZK-SLA's cost on Sui is still to be measured."),
-  compareSla: fig("compare-sla-systems", "Compared with SLA-on-blockchain systems", "SLA systems.", "(a) Time to an SLA verdict: PoM 238 s from violation report to compensation, Alzubaidi23 3.5 s compliance check over 10k records, Khan22 3–27 s miner pickup, ZK-SLA 0.85 s off-chain proof pipeline. (b) On-chain bytes per reading: Khan22 578 B plaintext, ZK-SLA 13 B (one proof per 32 readings). (c) Readings settled per second; Khan22's value is computed, not measured."),
+  compareSla: fig("compare-sla-systems", "Compared with SLA-on-blockchain systems", "SLA systems.", "(a) Time to an SLA verdict: PoM 238 s from violation report to compensation, Alzubaidi23 3.5 s compliance check over 10k records, Khan22 3–27 s miner pickup, ZK-SLA 0.83 s off-chain proof pipeline. (b) On-chain bytes per reading: Khan22 578 B plaintext, ZK-SLA 13 B (one proof per 32 readings). (c) Readings settled per second; Khan22's value is computed, not measured."),
   evalScaling: fig("eval-scaling", "Prover pool scaling", "Prover pool.", "Periods proven per minute and latency for 1 to 16 workers on one 16-thread host."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
   pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
@@ -207,7 +207,7 @@ export const periodSteps: string[] = [
   "The scheduler queues each finished period.",
   "A prover worker checks the period and proves Relation 1.",
   "The proof is verified natively on Sui.",
-  "The smart contract releases the reward, or the hospital claims the penalty after the grace window.",
+  "The smart contract advances a hidden outcome counter, paying nothing per period; at the end a totals proof settles the escrow, and a period without a proof gives the hospital the penalty.",
 ];
 
 export const agentSteps: { title: string; text: string }[] = [
@@ -227,25 +227,26 @@ export const agentCrew: { role: string; kind: string; tools: string; output: str
 
 // The article's KPI table first, in its order (article/advance/main.tex, tab:kpi), then the other measurements it reports.
 export const kpis: Kpi[] = [
-  { name: "Proof generation time", value: "789 ms mean, p95 1.05 s", method: "Prover wall clock per period, 140 compliance proofs", measured: true },
+  { name: "Proof generation time", value: "741 ms mean, p95 0.81 s", method: "Prover wall clock per period, 268 period proofs, compliant or not", measured: true },
   { name: "On-chain verification", value: "next", method: "Gas of submit_proof on the Sui testnet (SUI/tx)", measured: false },
   { name: "Proof size", value: "192 B", method: "Serialised proof, constant per period", measured: true },
   { name: "End-to-end latency", value: "next", method: "Period end to settlement event", measured: false },
   { name: "SLA decision accuracy", value: "88.8 % (238/268)", method: "Proven verdict vs. full-data ground truth on public IoT traces", measured: true },
-  { name: "Tamper detection", value: "560/560 rejected", method: "Altered thresholds, commitments and verdicts", measured: true },
+  { name: "Tamper detection", value: "1,340/1,340 rejected", method: "Forged counter state, altered metrics commitment, replay to another period, other terms, other deployment", measured: true },
   { name: "Prover throughput", value: "92–111 periods/min", method: "1 to 16 workers on one 16-thread host", measured: true },
   { name: "Edge energy", value: "next", method: "Per batch, compute and radio", measured: false },
-  { name: "Verification time", value: "17 ms", method: "Off-chain verifier time per proof", measured: true },
-  { name: "Soundness", value: "128/128 refused", method: "Violated periods cannot be proven compliant", measured: true },
-  { name: "Negotiation proof", value: "150 ms, 72/72 valid", method: "Sealed offers checked against the hospital's minimums", measured: true },
+  { name: "Verification time", value: "19 ms", method: "Off-chain verifier time per proof", measured: true },
+  { name: "Hidden outcomes", value: "80/80 totals opened", method: "Each node's hidden counter opened once at close; 140 compliant and 128 violated periods, none revealed per period", measured: true },
+  { name: "Negotiation proof", value: "165 ms, 72/72 valid", method: "Sealed offers checked against the hospital's hidden request", measured: true },
   { name: "Broker throughput", value: "368k → ≈ 800k readings/s", method: "One RabbitMQ queue, one consumer → two or more (p50 0.19 s)", measured: true },
   { name: "Telemetry ingest", value: "≈ 1,000 req/s", method: "≈ 50k readings/s per replica, no errors up to 512 clients", measured: true },
 ];
 
 /** Circuit size and cost per phase (article Table "Circuit size and cost"): SLA verification proves Relation 1, negotiation Relation 2. */
 export const relations = [
-  { name: "SLA verification", r1cs: "10,909", prove: "789", size: "192", ok: "140/140" },
-  { name: "Negotiation", r1cs: "1,037", prove: "150", size: "192", ok: "72/72" },
+  { name: "SLA verification", r1cs: "12,248", prove: "741", size: "192", ok: "268/268" },
+  { name: "Negotiation", r1cs: "1,469", prove: "165", size: "192", ok: "72/72" },
+  { name: "SLA totals", r1cs: "466", prove: "98", size: "192", ok: "80/80" },
 ];
 
 export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];

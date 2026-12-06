@@ -3,10 +3,10 @@ import { Figure, FigureRow } from "../components/Figure";
 import { Section } from "../components/ui";
 
 const headline = [
-  { value: "0.79 s", label: "proof per SLA period" },
-  { value: "17 ms", label: "verification" },
+  { value: "0.74 s", label: "proof per SLA period" },
+  { value: "19 ms", label: "verification" },
   { value: "192 B", label: "proof size" },
-  { value: "128/128", label: "SLA breaches caught" },
+  { value: "1,340/1,340", label: "tampered proofs rejected" },
 ];
 
 export function Evaluation() {
@@ -61,7 +61,7 @@ export function Evaluation() {
       <FigureRow items={[figures.compareProofSize, figures.compareCost]} />
       <Figure item={figures.compareSla} />
       <p>
-        A compliance proof takes 789 ms to prove and 17 ms to verify, in the range of zk-IoT's proofs (694 and 777 ms, 19 and 22 ms). At 192 B it is smaller
+        A compliance proof takes 741 ms to prove and 19 ms to verify, in the range of zk-IoT's proofs (694 and 777 ms, 19 and 22 ms). At 192 B it is smaller
         than the universal-setup alternatives (624 B and 880 B) and the ≈ 2 KB range proofs of Yang et al. On Ethereum, a verifier with eight public inputs
         needs 264,980 gas, and the verifier of Luong et al. 818,785 gas; on Sui, verification is a native call whose cost comes with the testnet run. Timings
         come from different machines and circuits, so these figures compare orders of magnitude, not a benchmark.
