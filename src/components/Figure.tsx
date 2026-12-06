@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { FigureItem } from "../content";
 import { useLightbox } from "./Lightbox";
 
@@ -13,6 +13,23 @@ export function Figure({ item }: { item: FigureItem }) {
         <b>{item.title}</b> {item.caption}
       </figcaption>
     </figure>
+  );
+}
+
+/**
+ * A figure beside text. The figure column grows with the image's aspect ratio,
+ * so a tall diagram and its text end up about the same height.
+ */
+export function Media({ item, side = "right", weight = 1.25, children }: { item: FigureItem; side?: "left" | "right"; weight?: number; children: ReactNode }) {
+  const fig = `minmax(0, ${((item.width / item.height) * weight).toFixed(3)}fr)`;
+  const style = { gridTemplateColumns: side === "right" ? `minmax(0, 1fr) ${fig}` : `${fig} minmax(0, 1fr)` } as CSSProperties;
+  const text = <div className="media-text">{children}</div>;
+  return (
+    <div className="media" style={style}>
+      {side === "left" && <Figure item={item} />}
+      {text}
+      {side === "right" && <Figure item={item} />}
+    </div>
   );
 }
 
