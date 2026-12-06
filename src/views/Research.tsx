@@ -1,5 +1,5 @@
 import { figures } from "../content";
-import { Figure, FigureRow } from "../components/Figure";
+import { Figure } from "../components/Figure";
 import { Section } from "../components/ui";
 
 export function Research() {
@@ -31,7 +31,8 @@ export function Research() {
         </p>
       </div>
       <Figure item={figures.zkSequence} />
-      <FigureRow items={[figures.pipeline, figures.multitier, figures.topology]} />
+      <Figure item={figures.topology} />
+      <Figure item={figures.pipeline} />
     </Section>
   );
 }

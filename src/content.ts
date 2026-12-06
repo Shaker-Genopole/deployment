@@ -112,7 +112,7 @@ const sizes: Record<string, [number, number]> = {
   "agent-monitor": [1800, 1027],
   "agent-orchestrate": [1800, 1032],
   "agent-validate": [1800, 919],
-  "architecture": [1600, 1800],
+  "architecture": [1600, 1801],
   "compare-onchain-cost": [950, 568],
   "compare-performance": [2030, 463],
   "compare-sla-systems": [2040, 536],
@@ -122,14 +122,14 @@ const sizes: Record<string, [number, number]> = {
   "eval-load": [955, 477],
   "eval-proving": [2034, 965],
   "eval-scaling": [959, 478],
-  "layers": [1800, 1188],
+  "layers": [2400, 1584],
   "mcp": [1800, 1046],
   "microservice": [1800, 336],
   "multitier": [1600, 1718],
-  "overview": [1800, 1291],
+  "overview": [2400, 1717],
   "pipeline": [1068, 1800],
   "topology": [1800, 1270],
-  "zk-sequence": [4188, 2594],
+  "zk-sequence": [4188, 2710],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({

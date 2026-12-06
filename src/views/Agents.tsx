@@ -1,5 +1,5 @@
 import { agentCrew, agentSteps, figures } from "../content";
-import { Figure, FigureRow } from "../components/Figure";
+import { Figure } from "../components/Figure";
 import { Section } from "../components/ui";
 
 export function Agents() {
@@ -16,8 +16,10 @@ export function Agents() {
           </li>
         ))}
       </ol>
-      <FigureRow items={[sense, control]} />
-      <FigureRow items={[verify, actuate]} />
+      <Figure item={sense} />
+      <Figure item={control} />
+      <Figure item={verify} />
+      <Figure item={actuate} />
       <h3 className="sub">Implemented crew: a feedback control loop of Sense, Control, Verify, Actuate</h3>
       <p>
         The crew runs a feedback control loop, not the MAPE-K loop of <a href="https://llmthings.github.io/demo/">LLMThings</a>. The setpoint is the
