@@ -1,4 +1,5 @@
-import { partners, people, references } from "../content";
+import { partners, people } from "../content";
+import { References } from "../components/References";
 import { Section } from "../components/ui";
 
 export function Team() {
@@ -29,11 +30,7 @@ export function Team() {
       </Section>
 
       <Section title="Key references">
-        <ol className="refs">
-          {references.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ol>
+        <References />
       </Section>
     </>
   );

@@ -57,7 +57,6 @@ export function Evaluation() {
       <FigureRow items={[figures.evalProving, figures.evalScaling]} />
       <Figure item={figures.evalAccuracy} />
       <h3 className="sub">Compared with other systems</h3>
-      <Figure item={figures.comparePerformance} />
       <FigureRow items={[figures.compareProofSize, figures.compareCost]} />
       <Figure item={figures.compareSla} />
       <p>

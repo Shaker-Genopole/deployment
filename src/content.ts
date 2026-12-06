@@ -114,7 +114,6 @@ const sizes: Record<string, [number, number]> = {
   "agent-validate": [1800, 919],
   "architecture": [1600, 1801],
   "compare-onchain-cost": [950, 568],
-  "compare-performance": [2030, 463],
   "compare-sla-systems": [2040, 536],
   "compare-proof-size": [958, 506],
   "deployment": [1800, 1679],
@@ -150,7 +149,6 @@ export const figures = {
   evalProving: fig("eval-proving", "Proof timings", "Proof cost.", "Witness, proving and verifying time per proof in the two phases: SLA verification (140 proofs) and negotiation (72 proofs)."),
   evalAccuracy: fig("eval-accuracy", "Decision agreement", "Decision agreement.", "Share of periods where the proven verdict matches the full-data verdict, across latency bounds."),
   evalLoad: fig("eval-load", "Broker and ingest load", "Load.", "Queue throughput by consumer count, and ingest p95 latency by concurrent clients."),
-  comparePerformance: fig("compare-performance", "Proof generation and verification compared with other systems", "Against other systems.", "Witness generation, proving and verification time of ZK-SLA and zk-IoT (Ramezan & Meamari, ICBC 2024). zk-IoT does not report witness generation."),
   compareProofSize: fig("compare-proof-size", "Proof size compared with other proof systems", "Proof size.", "The 192 B proof of ZK-SLA against other proof constructions and the ≈2 KB range proofs of Yang25; PLONK and Marlin sizes are derived from their element counts."),
   compareCost: fig("compare-onchain-cost", "Gas per on-chain SLA operation on Ethereum", "Cost per on-chain SLA operation.", "Gas per on-chain SLA operation: PoM, BC-DApp, an Ethereum Groth16 verifier, Luong22 and Zhou21, at 1 gwei and ETH $1,900. ZK-SLA's cost on Sui is still to be measured."),
   compareSla: fig("compare-sla-systems", "Compared with SLA-on-blockchain systems", "SLA systems.", "(a) Time to an SLA verdict: PoM 238 s from violation report to compensation, Alzubaidi23 3.5 s compliance check over 10k records, Khan22 3–27 s miner pickup, ZK-SLA 0.83 s off-chain proof pipeline. (b) On-chain bytes per reading: Khan22 578 B plaintext, ZK-SLA 13 B (one proof per 32 readings). (c) Readings settled per second; Khan22's value is computed, not measured."),
@@ -357,14 +355,6 @@ export const heroLogos: HeroLogo[] = [
   { name: "IBISC Laboratory", logo: asset("logos/ibisc.png"), color: "#17324b", url: "https://www.ibisc.univ-evry.fr" },
   { name: "Université Évry Paris-Saclay", logo: asset("logos/univ-evry.png"), color: "#005793", url: "https://www.univ-evry.fr" },
   { name: "LIST Luxembourg", logo: asset("logos/list-mark.png"), color: "#c40050", url: "https://www.list.lu" },
-];
-
-export const references: string[] = [
-  "X. Sun et al., “A Survey on Zero-Knowledge Proof in Blockchain,” IEEE Network, 35(4), 2021.",
-  "L. Galluccio et al., “SDN-WISE: Design, Prototyping and Experimentation of a Stateful SDN Solution for Wireless Sensor Networks,” IEEE INFOCOM 2015.",
-  "H. Taherdoost, “Smart Contracts in Blockchain Technology: A Critical Review,” Information, 14(2), 2023.",
-  "I. Makhdoom et al., “PrivySharing: A Blockchain-Based Framework for Privacy-Preserving and Secure Data Sharing in Smart Cities,” Computers & Security, 88, 2020.",
-  "Model Context Protocol specification.",
 ];
 
 export interface Achievement {
