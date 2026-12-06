@@ -1,7 +1,8 @@
 import { figures } from "../content";
-import { Figure } from "../components/Figure";
+import { Figure, Media } from "../components/Figure";
 import { Section } from "../components/ui";
 
+// Each diagram sits beside the text that reads it, as on the Architecture page.
 export function Research() {
   return (
     <Section title="Proposed solution" lede="Prove the SLA, not the data.">
@@ -22,17 +23,58 @@ export function Research() {
           </p>
         </div>
       </div>
-      <div className="tile plum" style={{ marginTop: 16 }}>
-        <h3>What an observer of the blockchain cannot trace</h3>
-        <p>
-          <b>Which hospital:</b> each agreement and request uses a fresh address, paid for by a shared relayer. <b>What it needs:</b> thresholds and
-          requests are Poseidon commitments. <b>What happens in the ward:</b> every period is proven whether it met the SLA or not, outcomes enter a hidden
-          counter, no sample counts are published, and the escrow is settled once from the totals.
-        </p>
-      </div>
+
       <Figure item={figures.zkSequence} />
-      <Figure item={figures.topology} />
-      <Figure item={figures.pipeline} />
+      <div className="grid g3">
+        <div className="tile sky">
+          <h3>1. Setup and private negotiation</h3>
+          <p>
+            The hospital and the provider both contribute to the trusted setup; the proving key goes to the provider's prover workers, the verifying key to the
+            smart contract. Request and offer reach the chain only as commitments, with a proof that the offer meets the request.
+          </p>
+        </div>
+        <div className="tile teal">
+          <h3>2. Telemetry and evidence, every period</h3>
+          <p>
+            The edge gateway pseudonymises and signs each batch of readings, and at the end of the period commits to the window's data on chain.
+          </p>
+        </div>
+        <div className="tile mag">
+          <h3>3. SLA verification and settlement</h3>
+          <p>
+            A prover worker proves the period against the committed data; the contract checks the commitment and the Groth16 proof and adds the outcome to a
+            hidden counter. The escrow is settled once, from the totals.
+          </p>
+        </div>
+      </div>
+
+      <Media item={figures.topology} side="left" weight={1.5}>
+        <h3>From a clinician's intent to the ward</h3>
+        <p>
+          Medical staff state an intent, e.g. "which devices in the corridor can stream video?". AI agents for SLA management reason over it and hand the tasks
+          to an MCP execution server, which reaches the ward's devices through the instrument gateway. Cameras, thermometers and access points report QoS back
+          through edge servers to the cloud.
+        </p>
+        <div className="tile plum">
+          <h3>What an observer of the blockchain cannot trace</h3>
+          <p>
+            <b>Which hospital:</b> each agreement and request uses a fresh address, paid for by a shared relayer. <b>What it needs:</b> thresholds and requests
+            are Poseidon commitments. <b>What happens in the ward:</b> every period is proven whether it met the SLA or not, outcomes enter a hidden counter, no
+            sample counts are published, and the escrow is settled once from the totals.
+          </p>
+        </div>
+      </Media>
+
+      <Media item={figures.pipeline} weight={0.45}>
+        <h3>Edge-to-cloud AI data pipeline</h3>
+        <ol className="period-steps">
+          <li>Edge devices forward readings over HTTP or WebSocket.</li>
+          <li>Ingestion receives them; preprocessing cleans, aggregates and extracts features.</li>
+          <li>AI processing: the agents reason with an LLM and monitor the SLA.</li>
+          <li>Post-processing prepares each decision for execution.</li>
+          <li>MCP servers execute the actions; results are visualised and stored.</li>
+        </ol>
+      </Media>
     </Section>
   );
 }

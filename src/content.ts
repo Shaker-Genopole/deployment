@@ -124,11 +124,11 @@ const sizes: Record<string, [number, number]> = {
   "layers": [2400, 1584],
   "mcp": [1800, 1046],
   "microservice": [1800, 336],
-  "multitier": [1600, 1718],
+  "multitier": [1929, 1649],
   "overview": [2400, 1717],
-  "pipeline": [1068, 1800],
+  "pipeline": [1609, 2309],
   "topology": [1800, 1270],
-  "zk-sequence": [4188, 2710],
+  "zk-sequence": [4188, 2954],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({

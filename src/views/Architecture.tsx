@@ -21,7 +21,7 @@ export function Architecture() {
 
       <Section title="Implementation" lede="Dockerised edge-cloud microservices, device management on AWS IoT Core, and AI agents for SLA management that act on devices through MCP.">
         <Figure item={figures.overview} />
-        <Media item={figures.multitier} side="left">
+        <Media item={figures.multitier} side="left" weight={1.45}>
           <div className="stack">
             {layers.map((c) => (
               <Tile key={c.title} card={c} />
