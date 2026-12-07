@@ -58,8 +58,8 @@ export function Evaluation() {
         3.0 s after the period end at the median (p95 4.8 s), and all 320 tampered calls were rejected on chain.
       </p>
       <Figure item={figures.suiTestnet} />
-      <FigureRow items={[figures.evalProving, figures.evalScaling]} />
-      <Figure item={figures.evalAccuracy} />
+      <Figure item={figures.evalProving} />
+      <FigureRow items={[figures.evalScaling, figures.evalAccuracy]} />
       <h3 className="sub">Device circuits for the AI agents</h3>
       <p>
         Four smaller circuits let an AI agent or a third-party device API check a device without seeing the deployment: the device lies in
