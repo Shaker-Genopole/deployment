@@ -13,7 +13,7 @@ export function Evaluation() {
   return (
     <Section
       title="Evaluation results"
-      lede="Measured on 268 SLA periods built from two public Kaggle IoT datasets, on one laptop (AMD Ryzen 7 250, 16 threads, 30 GB RAM, snarkjs 0.7.6). On-chain cost, end-to-end latency and edge energy wait for the Sui testnet run."
+      lede="Measured on 268 SLA periods built from two public Kaggle IoT datasets, on one laptop (AMD Ryzen 7 250, 16 threads, 30 GB RAM, snarkjs 0.7.6). Settlement was replayed on the Sui testnet; edge energy is still to measure."
     >
       <div className="stats">
         {headline.map((s) => (
@@ -43,9 +43,7 @@ export function Evaluation() {
                 <td>{r.r1cs}</td>
                 <td>{r.prove}</td>
                 <td>{r.size}</td>
-                <td>
-                  <span className="tbd">testnet run</span>
-                </td>
+                <td>{r.gas}</td>
                 <td>
                   <span className="done">{r.ok}</span>
                 </td>
@@ -54,6 +52,12 @@ export function Evaluation() {
           </tbody>
         </table>
       </div>
+      <p>
+        On the Sui testnet all 268 periods settled: 80 agreements, 1,087 transactions and 420 proofs checked by sui::groth16. Computation is a
+        flat 0.001 SUI per call; a period costs 0.0063 SUI (attestation 0.0033, proof 0.0030) and opening an agreement 0.0104. Proofs settled
+        3.0 s after the period end at the median (p95 4.8 s), and all 320 tampered calls were rejected on chain.
+      </p>
+      <Figure item={figures.suiTestnet} />
       <FigureRow items={[figures.evalProving, figures.evalScaling]} />
       <Figure item={figures.evalAccuracy} />
       <h3 className="sub">Device circuits for the AI agents</h3>
@@ -70,7 +74,7 @@ export function Evaluation() {
       <p>
         A compliance proof takes 741 ms to prove and 19 ms to verify, in the range of zk-IoT's proofs (694 and 777 ms, 19 and 22 ms). At 192 B it is smaller
         than the universal-setup alternatives (624 B and 880 B) and the ≈ 2 KB range proofs of Yang et al. On Ethereum, a verifier with eight public inputs
-        needs 264,980 gas, and the verifier of Luong et al. 818,785 gas; on Sui, verification is a native call whose cost comes with the testnet run. Timings
+        needs 264,980 gas, and the verifier of Luong et al. 818,785 gas; on Sui, a native call verifies a period proof for 0.0030 SUI, 0.001 of it computation. Timings
         come from different machines and circuits, so these figures compare orders of magnitude, not a benchmark.
       </p>
       <div className="table-wrap">

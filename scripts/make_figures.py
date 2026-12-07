@@ -80,3 +80,4 @@ d.edge(registry, servers, "2. deploy containers", extra=port(0.5, 1, 1, 0.5), po
 d.edge(edge_box, servers, "data", extra=port(1, 0.73, 0, 0.5))
 d.edge(tiers, servers, "3. tiers run on", extra=port(0.5, 0, 0.5, 1), offset=(80, 0))
 d.write(os.path.join(OUT, "multitier.drawio"), 1000, 860)
+

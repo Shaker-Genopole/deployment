@@ -5,7 +5,7 @@ import { Section } from "../components/ui";
 export function Agents() {
   const [sense, control, verify, actuate] = figures.agents;
   return (
-    <Section title="AI agents for SLA management" lede="Users state an intent in natural language; AI agents close a feedback control loop on the SLA, acting only through MCP tools that enforce the security policy.">
+    <Section title="AI agents for SLA management" lede="Users state an intent in natural language; AI agents, built on any LLM, close a feedback control loop on the SLA. They act only through MCP tools, and see device handles and proof verdicts, never identities, IP addresses or positions.">
       <Figure item={figures.mcp} />
       <h3 className="sub">Use case: following a patient along a corridor</h3>
       <ol className="steps">

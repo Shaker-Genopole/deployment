@@ -65,16 +65,15 @@ export function Research() {
         </div>
       </Media>
 
-      <Media item={figures.pipeline} weight={0.45}>
-        <h3>Edge-to-cloud AI data pipeline</h3>
-        <ol className="period-steps">
-          <li>Edge devices forward readings over HTTP or WebSocket.</li>
-          <li>Ingestion receives them; preprocessing cleans, aggregates and extracts features.</li>
-          <li>AI processing: the agents reason with an LLM and monitor the SLA.</li>
-          <li>Post-processing prepares each decision for execution.</li>
-          <li>MCP servers execute the actions; results are visualised and stored.</li>
-        </ol>
-      </Media>
+      <h3 className="sub">Edge-to-cloud architecture</h3>
+      <Figure item={figures.pipeline} />
+      <ol className="period-steps">
+        <li>Ward devices (ESP32 sensors, cameras, access points) report through the network layer to the edge gateways.</li>
+        <li>Tier 2 edge gateways sign and pseudonymise each batch; Tier 1 cloud nodes ingest it and run the prover workers.</li>
+        <li>The AI agents (any LLM) run Sense, Control, Verify and Actuate on device handles and proof verdicts, never on raw identities.</li>
+        <li>The evidence oracle attests each period's commitment on the blockchain layer.</li>
+        <li>The SLA smart contract and the Groth16 verifier settle the agreement on the Sui ledger for consumer and provider.</li>
+      </ol>
     </Section>
   );
 }

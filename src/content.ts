@@ -108,26 +108,27 @@ export const hiddenData = ["Patient identifiers", "Device UUIDs", "Network addre
 
 // Pixel sizes of the PNG renders; rows use them to give every figure the same height.
 const sizes: Record<string, [number, number]> = {
-  "agent-execute": [1800, 794],
-  "agent-monitor": [1800, 1027],
-  "agent-orchestrate": [1800, 1032],
-  "agent-validate": [1800, 919],
+  "agent-execute": [2942, 1250],
+  "agent-monitor": [2122, 1210],
+  "agent-orchestrate": [2182, 1256],
+  "agent-validate": [3102, 1550],
   "architecture": [1600, 1801],
-  "compare-onchain-cost": [950, 568],
-  "compare-sla-systems": [2040, 536],
-  "compare-proof-size": [958, 506],
+  "compare-onchain-cost": [1015, 569],
+  "compare-sla-systems": [2040, 538],
+  "compare-proof-size": [959, 509],
   "deployment": [1800, 1679],
-  "device-summary": [2036, 476],
-  "eval-accuracy": [955, 516],
-  "eval-load": [955, 477],
-  "eval-proving": [2034, 965],
-  "eval-scaling": [959, 478],
+  "device-summary": [2033, 478],
+  "eval-accuracy": [953, 545],
+  "eval-load": [952, 478],
+  "eval-proving": [2031, 958],
+  "sui-testnet": [2032, 746],
+  "eval-scaling": [963, 479],
   "layers": [2400, 1584],
   "mcp": [1800, 1046],
   "microservice": [1800, 336],
   "multitier": [1929, 1649],
   "overview": [2400, 1717],
-  "pipeline": [1609, 2309],
+  "pipeline": [3925, 2105],
   "topology": [1800, 1270],
   "zk-sequence": [4188, 2954],
 };
@@ -147,6 +148,7 @@ export const figures = {
   zkSequence: fig("zk-sequence", "zk-SNARK lifecycle sequence diagram", "zk-SNARK lifecycle.", "Two-phase setup (universal powers of tau, then circuit-specific keys), off-chain proving by hospital A's collector, and verification by the smart contract on the blockchain; hospital B sees only the result."),
   architecture: fig("architecture", "System architecture in seven steps", "System.", "Sensors, edge gateway and edge AI in the hospital; ingest, scheduler, queue and prover pool in the cloud; settlement and escrow on chain."),
   deployment: fig("deployment", "AWS deployment", "Deployment on AWS.", "GitHub Actions and Kustomize deliver the services to Amazon EKS, with MongoDB Atlas, Amazon MQ, the Sui testnet and the hospital edge gateways."),
+  suiTestnet: fig("sui-testnet", "Sui testnet settlement", "Settlement on Sui testnet.", "Mean cost per call, split into computation and storage, and the time from period end to the settled proof."),
   evalProving: fig("eval-proving", "Proof timings", "Proof cost.", "Witness, proving and verifying time per proof in the two phases: SLA verification (140 proofs) and negotiation (72 proofs)."),
   evalAccuracy: fig("eval-accuracy", "Decision agreement", "Decision agreement.", "Share of periods where the proven verdict matches the full-data verdict, across latency bounds."),
   evalLoad: fig("eval-load", "Broker and ingest load", "Load.", "Queue throughput by consumer count, and ingest p95 latency by concurrent clients."),
@@ -156,15 +158,15 @@ export const figures = {
   compareSla: fig("compare-sla-systems", "Compared with SLA-on-blockchain systems", "SLA systems.", "(a) Time to an SLA verdict: PoM 238 s from violation report to compensation, Alzubaidi23 3.5 s compliance check over 10k records, Khan22 3–27 s miner pickup, ZK-SLA 0.83 s off-chain proof pipeline. (b) On-chain bytes per reading: Khan22 578 B plaintext, ZK-SLA 13 B (one proof per 32 readings). (c) Readings settled per second; Khan22's value is computed, not measured."),
   evalScaling: fig("eval-scaling", "Prover pool scaling", "Prover pool.", "Periods proven per minute and latency for 1 to 16 workers on one 16-thread host."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
-  pipeline: fig("pipeline", "AI data processing pipeline", "Pipeline.", "Edge-to-cloud AI data processing."),
+  pipeline: fig("pipeline", "Edge-to-cloud architecture", "Edge-to-cloud.", "User, blockchain, AI agents (LLM) and edge-to-cloud layers above the ward's ESP32 network: the evidence oracle links the agents to the Sui ledger, and Tier 2 edge gateways feed Tier 1 cloud nodes."),
   multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
   microservice: fig("microservice", "Microservice architecture", "Microservices.", "Modular application layer."),
   mcp: fig("mcp", "AI agents for SLA management through MCP", "AI agents through MCP.", "The agents' MCP client calls the tools of the MCP server, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
   agents: [
-    fig("agent-monitor", "Sense: deployment monitoring agent", "(a)", "Sense: deployment monitoring agent."),
-    fig("agent-orchestrate", "Control: orchestration agent", "(b)", "Control: orchestration agent."),
-    fig("agent-validate", "Verify: plan validation agent", "(c)", "Verify: plan validation agent."),
-    fig("agent-execute", "Actuate: plan execution", "(d)", "Actuate: plan execution in the virtual simulated ward."),
+    fig("agent-monitor", "Sense: deployment monitoring agent", "(a)", "Sense: an LLM agent reads device status and SLA KPIs through a minimised view; identities, IP addresses and positions stay at the edge."),
+    fig("agent-orchestrate", "Control: orchestration agent", "(b)", "Control: an LLM agent plans the smallest correction on device handles and proven properties."),
+    fig("agent-validate", "Verify: plan validation agent", "(c)", "Verify: an LLM agent checks each step against the SLA, energy and credential scope before it acts."),
+    fig("agent-execute", "Actuate: plan execution", "(d)", "Actuate: code, not a model, applies verified steps through the MCP server, which resolves handles to devices at the edge."),
   ],
 };
 
@@ -211,10 +213,10 @@ export const periodSteps: string[] = [
 ];
 
 export const agentSteps: { title: string; text: string }[] = [
-  { title: "Sense", text: "A nurse asks which corridor devices can stream video. The sensing agent measures status, location, services and battery for each device." },
-  { title: "Control", text: "The control agent compares that measurement with the intent and the SLA terms, and builds a corrective plan: devices, services, and the activation algorithm." },
-  { title: "Verify", text: "The verification agent checks each step against the SLA before it acts, e.g. lower sampling to 30 Hz and deny esp32-004 to nurse-007." },
-  { title: "Actuate", text: "“Request camera stream from esp32-007” becomes an authorized GET /camera/stream call in the virtual simulated ward; Sense then measures again." },
+  { title: "Sense", text: "A nurse asks which corridor devices can stream video. The sensing agent sees each device as a handle with proven properties: in the corridor zone, on the allowlist, 720 Mbps sustained, battery band and SLA KPIs." },
+  { title: "Control", text: "The control agent compares that measurement with the intent and the SLA terms, and builds a corrective plan on device handles: services and the activation algorithm." },
+  { title: "Verify", text: "The verification agent checks each step against the SLA before it acts, e.g. lower sampling to 30 Hz within the SLA slack, and reject a stream from h4 that the nurse's credential does not cover." },
+  { title: "Actuate", text: "“Request camera stream from h7” becomes an MCP call with a scoped, single-use credential; the edge resolves h7 to the device in the virtual simulated ward, and Sense measures again." },
 ];
 
 /** The implemented crew (services/edge/zk_sla_edge/agents.py): one element of the feedback control loop per role, least privilege per role. */
@@ -228,14 +230,15 @@ export const agentCrew: { role: string; kind: string; tools: string; output: str
 // The article's KPI table first, in its order (article/advance/main.tex, tab:kpi), then the other measurements it reports.
 export const kpis: Kpi[] = [
   { name: "Proof generation time", value: "741 ms mean, p95 0.81 s", method: "Prover wall clock per period, 268 period proofs, compliant or not", measured: true },
-  { name: "On-chain verification", value: "next", method: "Gas of submit_proof on the Sui testnet (SUI/tx)", measured: false },
+  { name: "On-chain verification", value: "0.0030 SUI per proof", method: "Gas of submit_attested_proof on the Sui testnet, 0.001 SUI of it computation", measured: true },
   { name: "Proof size", value: "192 B", method: "Serialised proof, constant per period", measured: true },
-  { name: "End-to-end latency", value: "next", method: "Period end to settlement event", measured: false },
+  { name: "End-to-end latency", value: "3.0 s p50, p95 4.8 s", method: "Period end to settled proof on Sui testnet, proving included; 268 periods", measured: true },
   { name: "SLA decision accuracy", value: "88.8 % (238/268)", method: "Proven verdict vs. full-data ground truth on public IoT traces", measured: true },
   { name: "Tamper detection", value: "1,340/1,340 rejected", method: "Forged counter state, altered metrics commitment, replay to another period, other terms, other deployment", measured: true },
   { name: "Prover throughput", value: "92–111 periods/min", method: "1 to 16 workers on one 16-thread host", measured: true },
   { name: "Edge energy", value: "next", method: "Per batch, compute and radio", measured: false },
   { name: "Verification time", value: "19 ms", method: "Off-chain verifier time per proof", measured: true },
+  { name: "On-chain tamper rejection", value: "320/320 rejected", method: "Forged counter, unattested telemetry, non-gateway attestation and replay, sent to the Sui testnet contract", measured: true },
   { name: "Hidden outcomes", value: "80/80 totals opened", method: "Each node's hidden counter opened once at close; 140 compliant and 128 violated periods, none revealed per period", measured: true },
   { name: "Negotiation proof", value: "165 ms, 72/72 valid", method: "Sealed offers checked against the hospital's hidden request", measured: true },
   { name: "Broker throughput", value: "368k → ≈ 800k readings/s", method: "One RabbitMQ queue, one consumer → two or more (p50 0.19 s)", measured: true },
@@ -244,9 +247,9 @@ export const kpis: Kpi[] = [
 
 /** Circuit size and cost per phase (article Table "Circuit size and cost"): SLA verification proves Relation 1, negotiation Relation 2. */
 export const relations = [
-  { name: "SLA verification", r1cs: "12,248", prove: "741", size: "192", ok: "268/268" },
-  { name: "Negotiation", r1cs: "1,469", prove: "165", size: "192", ok: "72/72" },
-  { name: "SLA totals", r1cs: "466", prove: "98", size: "192", ok: "80/80" },
+  { name: "SLA verification", r1cs: "12,248", prove: "741", size: "192", gas: "0.0030", ok: "268/268" },
+  { name: "Negotiation", r1cs: "1,469", prove: "165", size: "192", gas: "0.0015", ok: "72/72" },
+  { name: "SLA totals", r1cs: "466", prove: "98", size: "192", gas: "0.0030", ok: "80/80" },
 ];
 
 export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
