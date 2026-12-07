@@ -120,7 +120,7 @@ const sizes: Record<string, [number, number]> = {
   "device-summary": [2033, 478],
   "eval-accuracy": [953, 545],
   "eval-load": [952, 478],
-  "eval-proving": [2031, 958],
+  "eval-proving": [2031, 959],
   "sui-testnet": [2032, 746],
   "eval-scaling": [963, 479],
   "layers": [2400, 1584],
@@ -130,7 +130,7 @@ const sizes: Record<string, [number, number]> = {
   "overview": [2400, 1717],
   "pipeline": [3925, 2105],
   "topology": [1800, 1270],
-  "zk-sequence": [4188, 2954],
+  "zk-sequence": [4188, 3672],
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
