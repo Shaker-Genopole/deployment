@@ -134,7 +134,7 @@ const sizes: Record<string, [number, number]> = {
 };
 
 const fig = (name: string, alt: string, title: string, caption: string): FigureItem => ({
-  src: asset(`figures/${name}.png`),
+  src: asset(`figures/${name}.png?v=${import.meta.env.VITE_BUILD_ID}`),
   width: sizes[name][0],
   height: sizes[name][1],
   alt,
