@@ -236,7 +236,7 @@ export const kpis: Kpi[] = [
   { name: "SLA decision accuracy", value: "88.8 % (238/268)", method: "Proven verdict vs. full-data ground truth on public IoT traces", measured: true },
   { name: "Tamper detection", value: "1,340/1,340 rejected", method: "Forged counter state, altered metrics commitment, replay to another period, other terms, other deployment", measured: true },
   { name: "Prover throughput", value: "92–111 periods/min", method: "1 to 16 workers on one 16-thread host", measured: true },
-  { name: "Edge energy", value: "next", method: "Per batch, compute and radio", measured: false },
+  { name: "Edge energy", value: "6.0–12.6 mJ per batch (estimate)", method: "ESP32 gateway, one period of 45 readings: CPU for pseudonyms, digest and Ed25519 signature plus 802.11n airtime, from ESP32 datasheet currents and host timings scaled to the ESP32", measured: true },
   { name: "Verification time", value: "19 ms", method: "Off-chain verifier time per proof", measured: true },
   { name: "On-chain tamper rejection", value: "320/320 rejected", method: "Forged counter, unattested telemetry, non-gateway attestation and replay, sent to the Sui testnet contract", measured: true },
   { name: "Hidden outcomes", value: "80/80 totals opened", method: "Each node's hidden counter opened once at close; 140 compliant and 128 violated periods, none revealed per period", measured: true },

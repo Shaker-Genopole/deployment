@@ -13,7 +13,7 @@ export function Evaluation() {
   return (
     <Section
       title="Evaluation results"
-      lede="Measured on 268 SLA periods built from two public Kaggle IoT datasets, on one laptop (AMD Ryzen 7 250, 16 threads, 30 GB RAM, snarkjs 0.7.6). Settlement was replayed on the Sui testnet; edge energy is still to measure."
+      lede="Measured on 268 SLA periods built from two public Kaggle IoT datasets, on one laptop (AMD Ryzen 7 250, 16 threads, 30 GB RAM, snarkjs 0.7.6). Settlement was replayed on the Sui testnet; edge energy is a datasheet estimate for an ESP32 gateway."
     >
       <div className="stats">
         {headline.map((s) => (
