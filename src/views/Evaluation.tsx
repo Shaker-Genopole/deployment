@@ -74,7 +74,7 @@ export function Evaluation() {
       <p>
         A compliance proof takes 741 ms to prove and 19 ms to verify, in the range of zk-IoT's proofs (694 and 777 ms, 19 and 22 ms). At 192 B it is smaller
         than the universal-setup alternatives (624 B and 880 B) and the ≈ 2 KB range proofs of Yang et al. On Ethereum, a verifier with eight public inputs
-        needs 264,980 gas, and the verifier of Luong et al. 818,785 gas; on Sui, a native call verifies a period proof for 0.0030 SUI, 0.001 of it computation. Timings
+        needs 264,980 gas, and the verifier of Luong et al. 818,785 gas; on Sui, a native call verifies a period proof for 0.0030 SUI ($0.0018), over 200 times less than the Ethereum verifier at 1 gwei ($0.39). Timings
         come from different machines and circuits, so these figures compare orders of magnitude, not a benchmark.
       </p>
       <div className="table-wrap">
