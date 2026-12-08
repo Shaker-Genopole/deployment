@@ -122,7 +122,7 @@ const sizes: Record<string, [number, number]> = {
   "eval-load": [952, 478],
   "eval-proving": [2031, 959],
   "sui-testnet": [2032, 746],
-  "eval-scaling": [963, 479],
+  "eval-scaling": [958, 434],
   "layers": [2400, 1584],
   "mcp": [1800, 1046],
   "microservice": [1800, 336],
