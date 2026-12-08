@@ -113,7 +113,7 @@ const sizes: Record<string, [number, number]> = {
   "agent-orchestrate": [2182, 1256],
   "agent-validate": [3102, 1550],
   "architecture": [1600, 1801],
-  "compare-onchain-cost": [1223, 494],
+  "compare-onchain-cost": [1213, 494],
   "compare-sla-systems": [2040, 388],
   "compare-proof-size": [737, 419],
   "deployment": [1800, 1679],
