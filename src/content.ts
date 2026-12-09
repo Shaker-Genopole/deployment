@@ -299,6 +299,7 @@ export const phases: Phase[] = [
     events: [
       { title: "ESORICS 2026 (Rome, Sep 14–18)", text: "Security review of our test scenarios." },
       { title: "FC 2027 (Barbados, Feb 8–12)", text: "Peer review of the SLA scheme." },
+      { title: "ADVANCE 2027 (Phuket, Mar 19–22)", text: "Paper: zero-knowledge SLA verification with AI agents for SLA management, in the health-data security and privacy track." },
       { title: "Platform pathway like BaaS", text: "Hosted platform and SDK to show investors." },
     ],
   },
@@ -321,13 +322,14 @@ export const phases: Phase[] = [
     events: [
       { title: "SATT Paris-Saclay application (2027)", text: "Maturation funding to turn the patented method into a product." },
       { title: "Publications and documentation", text: "Privacy work presented at P3S3, Paris-Saclay." },
+      { title: "Journal extension (future)", text: "Extend the ADVANCE paper toward electronic health record (EHR) protection." },
       { title: "Investor pitch and business plan", text: "Public docs and articles to make the platform accessible." },
     ],
   },
 ];
 
 export const milestones: { title: string; text: string }[] = [
-  { title: "Paper", text: "ESORICS 2027 submission, then an extended version for the IEEE Internet of Things Journal." },
+  { title: "Paper", text: "ADVANCE 2027 (Phuket, Mar 19–22), health-data security and privacy track; then a journal extension toward electronic health record (EHR) protection as future research." },
   { title: "Prototype", text: "QoS-aware smart contracts with privacy-preserving compliance checks." },
   { title: "Transfer", text: "Startup or industrial collaboration within the Genopole ecosystem." },
 ];
