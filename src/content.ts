@@ -329,7 +329,7 @@ export const phases: Phase[] = [
 ];
 
 export const milestones: { title: string; text: string }[] = [
-  { title: "Paper", text: "ADVANCE 2027 workshop, health-data security and privacy track; then a journal extension toward electronic health record (EHR) protection as future research." },
+  { title: "Paper", text: "ADVANCE 2027 workshop in the health-data security and privacy track, then a journal extension toward electronic health record (EHR) protection." },
   { title: "Prototype", text: "QoS-aware smart contracts with privacy-preserving compliance checks." },
   { title: "Transfer", text: "Startup or industrial collaboration within the Genopole ecosystem." },
 ];
