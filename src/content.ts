@@ -36,7 +36,7 @@ export interface TimelineEvent {
 export interface Phase {
   name: string;
   dates: string;
-  /** Month index, 0 = June 2026 ... 12 = June 2027 (inclusive range). */
+  /** Month index, 0 = June 2026 ... 15 = September 2027 (inclusive range). */
   start: number;
   end: number;
   events: TimelineEvent[];
@@ -252,28 +252,29 @@ export const relations = [
   { name: "SLA totals", r1cs: "466", prove: "98", size: "192", gas: "0.0030", ok: "80/80" },
 ];
 
-export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+export const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
 /** Index of the first 2027 month in `months`. */
 export const yearSplit = 7;
 
+/** Six consecutive phases: each starts the month after the previous one ends. */
 export const phases: Phase[] = [
   {
     name: "Market & technology validation",
-    dates: "Jun – Oct 2026",
+    dates: "Jun – Sep 2026",
     start: 0,
-    end: 4,
+    end: 3,
     events: [
-      { title: "D4Gen Hackathon 2026 (Jun 5–7)", text: "Built the IoT & blockchain prototype." },
       { title: "P3S3 Summer School (Jun 1–5)", text: "Presented ZKP protocols for the IBISC prototype." },
+      { title: "D4Gen Hackathon 2026 (Jun 5–7)", text: "Built the IoT & blockchain prototype." },
       { title: "JDSE 2026 (Sep 24–25)", text: "Paper: LLMThings multi-agent IoT orchestration." },
       { title: "ACM womENcourage 2026 (Sep 30 – Oct 2)", text: "Presented the IBISC research prototype." },
     ],
   },
   {
     name: "Product definition & business model",
-    dates: "Oct 2026 – Apr 2027",
+    dates: "Oct – Dec 2026",
     start: 4,
-    end: 10,
+    end: 6,
     events: [
       { title: "Shaker Genopole #19 (from Oct 2026)", text: "Business model, value proposition and incubation at Genopole." },
       { title: "CHSF hospital contacts (Nov 2026)", text: "Meeting the IT and cybersecurity (DNSC) team to learn the hospital's architecture." },
@@ -281,48 +282,48 @@ export const phases: Phase[] = [
     ],
   },
   {
-    name: "Architecture & implementation",
-    dates: "Sep 2026 – Apr 2027",
-    start: 3,
-    end: 10,
+    name: "Secure protocol & implementation",
+    dates: "Jan – Feb 2027",
+    start: 7,
+    end: 8,
     events: [
       { title: "Patent filing, Université Paris-Saclay", text: "Patent protection for SLA verification that never exposes patient data." },
       { title: "Security proofs of the scheme", text: "Soundness and zero-knowledge proofs, presented at IBISC." },
       { title: "Prototype smart contracts", text: "Builds the smart contracts the patent protects." },
+      { title: "FC 2027 (Barbados, Feb 8–12)", text: "Complete secure protocol for the patent work." },
     ],
   },
   {
     name: "Testing & technical validation",
-    dates: "Sep 2026 – Apr 2027",
-    start: 3,
+    dates: "Mar – Apr 2027",
+    start: 9,
     end: 10,
     events: [
-      { title: "ESORICS 2026 (Rome, Sep 14–18)", text: "Security review of our test scenarios." },
-      { title: "FC 2027 (Barbados, Feb 8–12)", text: "Peer review of the SLA scheme." },
+      { title: "DeMythif.AI Winter School (Mar 2027)", text: "Trustworthy-AI methods for the multi-agent decision layer." },
       { title: "ADVANCE 2027 (Phuket, Mar 19–22)", text: "Paper: zero-knowledge SLA verification with AI agents for SLA management, in the health-data security and privacy track." },
-      { title: "Platform pathway like BaaS", text: "Hosted platform and SDK to show investors." },
+      { title: "CICT Challenge (Apr 2027)", text: "Built LLM Access: multi-agent, policy-based IoT access control over MCP." },
     ],
   },
   {
     name: "Market engagement & partnerships",
-    dates: "Nov 2026 – Jun 2027",
-    start: 5,
-    end: 12,
-    events: [
-      { title: "CICT Hackathon", text: "Built LLM Access: multi-agent, policy-based IoT access control over MCP." },
-      { title: "DeMythif.AI Winter School (Mar 2027)", text: "Trustworthy-AI methods for the multi-agent decision layer." },
-      { title: "D4Gen Hackathon 2027", text: "Pitch the matured platform to hospital and industry partners." },
-    ],
-  },
-  {
-    name: "Case studies & dissemination",
     dates: "May – Jun 2027",
     start: 11,
     end: 12,
     events: [
+      { title: "Public blockchain for the AIoT platform", text: "SLA proofs settled on a public chain." },
       { title: "SATT Paris-Saclay application (2027)", text: "Maturation funding to turn the patented method into a product." },
+      { title: "D4Gen Hackathon 2027", text: "Pitch the matured platform to hospital and industry partners." },
+    ],
+  },
+  {
+    name: "Platform hosting & dissemination",
+    dates: "Jul – Sep 2027",
+    start: 13,
+    end: 15,
+    events: [
+      { title: "Platform hosting (Jul 2027)", text: "Hosted platform and SDK to show investors." },
+      { title: "ESORICS / journal extension", text: "Extend the ADVANCE paper toward electronic health record (EHR) protection." },
       { title: "Publications and documentation", text: "Privacy work presented at P3S3, Paris-Saclay." },
-      { title: "Journal extension (future)", text: "Extend the ADVANCE paper toward electronic health record (EHR) protection." },
       { title: "Investor pitch and business plan", text: "Public docs and articles to make the platform accessible." },
     ],
   },

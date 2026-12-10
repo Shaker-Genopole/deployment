@@ -7,7 +7,7 @@ export function Timeline() {
   const cols = { "--months": months.length } as CSSProperties;
   return (
     <>
-      <Section title="Project timeline" lede="Shaker Genopole Program 2026: six phases from June 2026 to June 2027.">
+      <Section title="Project timeline" lede="Shaker Genopole Program 2026: six consecutive phases from June 2026 to September 2027.">
         <div className="gantt-wrap">
           <div className="gantt" role="table" aria-label="Project timeline" style={cols}>
             <div className="grow years" role="row">

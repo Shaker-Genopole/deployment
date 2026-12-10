@@ -246,7 +246,7 @@ tbody tr:hover td { background: #fafcfe; }
 .tbd { font-size: .75rem; font-weight: 800; color: #8a5a00; background: #fff4d6; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 
 /* ---------- Timeline (Gantt) ---------- */
-.gantt { --months: 13; --label: 270px; font-size: .82rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.gantt { --months: 16; --label: 270px; font-size: .82rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .grow { display: grid; grid-template-columns: var(--label) repeat(var(--months), minmax(0,1fr)); border-bottom: 1px solid var(--line);
   background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc((100% - var(--label)) / var(--months) - 1px), #edf2f7 calc((100% - var(--label)) / var(--months) - 1px), #edf2f7 calc((100% - var(--label)) / var(--months)));
   background-position: var(--label) 0; background-size: calc(100% - var(--label)) 100%; background-repeat: no-repeat; }
