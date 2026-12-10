@@ -287,9 +287,8 @@ export const phases: Phase[] = [
     start: 7,
     end: 8,
     events: [
+      { title: "Shaker program training (Jan – Feb 2027)", text: "Shaker Genopole #19 programme training sessions." },
       { title: "Patent filing, Université Paris-Saclay", text: "Patent protection for SLA verification that never exposes patient data." },
-      { title: "Security proofs of the scheme", text: "Soundness and zero-knowledge proofs, presented at IBISC." },
-      { title: "Prototype smart contracts", text: "Builds the smart contracts the patent protects." },
       { title: "FC 2027 (Barbados, Feb 8–12)", text: "Complete secure protocol for the patent work." },
     ],
   },
@@ -323,7 +322,6 @@ export const phases: Phase[] = [
     events: [
       { title: "Platform hosting (Jul 2027)", text: "Hosted platform and SDK to show investors." },
       { title: "ESORICS / journal extension", text: "Extend the ADVANCE paper toward electronic health record (EHR) protection." },
-      { title: "Publications and documentation", text: "Privacy work presented at P3S3, Paris-Saclay." },
       { title: "Investor pitch and business plan", text: "Public docs and articles to make the platform accessible." },
     ],
   },
