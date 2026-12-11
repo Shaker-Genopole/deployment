@@ -126,7 +126,7 @@ const sizes: Record<string, [number, number]> = {
   "layers": [2400, 1584],
   "mcp": [3000, 1743],
   "microservice": [1800, 336],
-  "multitier": [1929, 1649],
+  "multitier": [2000, 1949],
   "overview": [3000, 2148],
   "pipeline": [3925, 2105],
   "topology": [1800, 1270],
@@ -159,7 +159,7 @@ export const figures = {
   evalScaling: fig("eval-scaling", "Prover pool scaling", "Prover pool.", "Periods proven per minute (bars), with p50/p95 end-to-end latency and mean proof time (lines, right axis), for 1 to 16 workers on one 16-thread host."),
   topology: fig("topology", "Hospital network topology", "Deployment.", "QoS management and monitoring over the hospital's low-level network topology."),
   pipeline: fig("pipeline", "Edge-to-cloud architecture", "Edge-to-cloud.", "User, blockchain, AI agents (LLM) and edge-to-cloud layers above the ward's ESP32 network: the evidence oracle links the agents to the Sui ledger, and Tier 2 edge gateways feed Tier 1 cloud nodes."),
-  multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker."),
+  multitier: fig("multitier", "Multi-tier AI deployment", "Multi-tier.", "AI deployment with Docker: edge machines and cloud servers pull model images from the registry; the AI models run in Tier 1 and Tier 2 instances."),
   microservice: fig("microservice", "Microservice architecture", "Microservices.", "Modular application layer."),
   mcp: fig("mcp", "AI agents for SLA management through MCP", "AI agents through MCP.", "The agents' MCP client calls the tools of the MCP server, which reach the ward devices, the SLA API (KPIs) and the device presence service (availability)."),
   agents: [

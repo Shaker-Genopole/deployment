@@ -56,28 +56,6 @@ d.edge(nodes[-1], mcp)
 d.edge(mcp, vis)
 d.write(os.path.join(OUT, "pipeline.drawio"), 840, 1190)
 
-# ------------------------------------------------------------------ multi-tier deployment
-d = Diagram("site-multitier")
-d.container("Cloud environment", "blue", 360, 20, 620, 440)
-registry = d.box("Docker registry", "AI model images", "orange", 700, 90, 240, 100, size=19)
-servers = d.box("Cloud servers", "run the tiers", "yellow", 380, 340, 240, 100, size=19)
-
-d.container("Edge machines", "purple", 20, 200, 300, 260)
-edge_box = d.cells[-1].split('"')[1]
-for i in range(3):
-    d.box(f"Edge node {i + 1}", "", "purple", 60, 270 + 55 * i, 220, 42, size=17)
-
-d.container("AI application (multi-tier)", "grey", 20, 540, 960, 300)
-title_bottom(d)
-tiers = d.cells[-1].split('"')[1]
-for k, (x, colour) in enumerate(((60, "yellow"), (520, "teal"))):
-    d.container(f"Tier {k + 1} (Docker instance)", colour, x, 560, 420, 210, align="center")
-    d.box("AI model", "", "red", x + 30, 620, 165, 120, size=18)
-    d.box("AI model", "", "red", x + 225, 620, 165, 120, size=18)
-
-d.edge(registry, edge_box, "1. pull image", extra=port(0, 0.5, 1, 0.2), points=[(340, 140), (340, 252)], pos=0.2)
-d.edge(registry, servers, "2. deploy containers", extra=port(0.5, 1, 1, 0.5), points=[(820, 390)], pos=0.6)
-d.edge(edge_box, servers, "data", extra=port(1, 0.73, 0, 0.5))
-d.edge(tiers, servers, "3. tiers run on", extra=port(0.5, 0, 0.5, 1), offset=(80, 0))
-d.write(os.path.join(OUT, "multitier.drawio"), 1000, 860)
+# multi-tier deployment: drawn once in article/advance/tools/make_multitier.py, so the paper and the site
+# share one diagram; scripts/figures/multitier.drawio is a copy of article/advance/figures/multitier.drawio.
 
