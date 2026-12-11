@@ -124,10 +124,10 @@ const sizes: Record<string, [number, number]> = {
   "sui-testnet": [2032, 746],
   "eval-scaling": [1062, 511],
   "layers": [2400, 1584],
-  "mcp": [3611, 2099],
+  "mcp": [3000, 1743],
   "microservice": [1800, 336],
   "multitier": [1929, 1649],
-  "overview": [3289, 2353],
+  "overview": [3000, 2148],
   "pipeline": [3925, 2105],
   "topology": [1800, 1270],
   "zk-sequence": [4188, 3672],
@@ -328,16 +328,16 @@ export const phases: Phase[] = [
 ];
 
 export const milestones: { title: string; text: string }[] = [
-  { title: "Paper", text: "ADVANCE 2027 workshop in the health-data security and privacy track, then a journal extension toward electronic health record (EHR) protection." },
+  { title: "Paper", text: "ADVANCE 2027 workshop in the health-data security and privacy track." },
   { title: "Prototype", text: "QoS-aware smart contracts with privacy-preserving compliance checks." },
   { title: "Transfer", text: "Startup or industrial collaboration within the Genopole ecosystem." },
 ];
 
 export const people: Person[] = [
-  { initials: "HL", photo: asset("team/huyen-trang-le.jpg"), name: "Huyen-Trang Le", role: "Lead researcher", affiliation: "LyRIDS, ECE Paris", orcid: "0009-0004-3738-0235" },
-  { initials: "HV", photo: asset("team/huu-hung-vuong.jpg"), name: "Huu-Hung Vuong", role: "Core developer", affiliation: "SoICT, HUST", orcid: "0009-0001-1269-8499" },
-  { initials: "AI", photo: asset("team/adnan-imeri.jpg"), name: "Dr. Adnan Imeri", role: "Supervisor", affiliation: "LIST Luxembourg", orcid: "0000-0001-6966-7610" },
-  { initials: "NA", photo: asset("team/nazim-agoulmine.jpg"), name: "Prof. Nazim Agoulmine", role: "Supervisor", affiliation: "IBISC, Univ. Évry", orcid: "0000-0002-3461-4284" },
+  { initials: "HL", photo: asset("team/huyen-trang-le.jpg"), name: "Huyen-Trang Le", role: "Co-lead", affiliation: "LyRIDS, ECE Paris", orcid: "0009-0004-3738-0235" },
+  { initials: "HV", photo: asset("team/huu-hung-vuong.jpg"), name: "Huu-Hung Vuong", role: "Co-lead", affiliation: "SoICT, HUST", orcid: "0009-0001-1269-8499" },
+  { initials: "AI", photo: asset("team/adnan-imeri.jpg"), name: "Dr. Adnan Imeri", role: "Team member", affiliation: "LIST Luxembourg", orcid: "0000-0001-6966-7610" },
+  { initials: "NA", photo: asset("team/nazim-agoulmine.jpg"), name: "Prof. Nazim Agoulmine", role: "Team member", affiliation: "IBISC, Univ. Évry", orcid: "0000-0002-3461-4284" },
 ];
 
 export const partners: Partner[] = [
