@@ -4,10 +4,9 @@ import { HeroVisual } from "./components/HeroVisual";
 import { LightboxProvider } from "./components/Lightbox";
 import { href, routes, useRoute, type RouteId } from "./router";
 
-// Each view is its own chunk, fetched on first visit (KaTeX only loads with the Research view).
+// Each view is its own chunk, fetched on first visit.
 const views: Record<RouteId, ComponentType> = {
   overview: lazy(() => import("./views/Overview").then((m) => ({ default: m.Overview }))),
-  research: lazy(() => import("./views/Research").then((m) => ({ default: m.Research }))),
   timeline: lazy(() => import("./views/Timeline").then((m) => ({ default: m.Timeline }))),
   team: lazy(() => import("./views/Team").then((m) => ({ default: m.Team }))),
 };
@@ -91,12 +90,6 @@ export function App() {
                     <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
                   </svg>
                   Demo
-                </a>
-                <a className="btn ghost" href={href("research")}>
-                  <svg className="ico-sm" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="currentColor" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 12h8v1.5H9zm0 4h8v1.5H9z" />
-                  </svg>
-                  Paper
                 </a>
                 <a className="btn ghost" href={project.codeUrl}>
                   <svg className="ico-sm" viewBox="0 0 24 24" aria-hidden="true">

@@ -6,7 +6,7 @@
 
 Website of the [Shaker Genopole Program 2026](https://genopole.agorize.com/en/challenges/shaker-19) research project *Zero-Knowledge Smart Contracts for Service-Level Agreements in Microservice-Based Healthcare Edge-to-Cloud IoT Deployments* (IBISC Laboratory, Université Évry Paris-Saclay). The paper and figures live in [Shaker-Genopole/article](https://github.com/Shaker-Genopole/article).
 
-The site is a React + TypeScript single-page app built with Vite. Views (Overview, Research, Architecture, AI Agents, Timeline, Evaluation, Team) switch through hash routes such as `#/timeline` without reloading the page, and each view is loaded on first visit.
+The site is a React + TypeScript single-page app built with Vite. Views (Overview, Timeline, Team) switch through hash routes such as `#/timeline` without reloading the page, and each view is loaded on first visit.
 
 ## Project Structure
 
@@ -17,9 +17,9 @@ deployment/
 │   ├── App.tsx             # Header, hero, tab bar, pager, footer
 │   ├── router.ts           # Hash routes
 │   ├── views/              # One component per tab
-│   ├── components/         # Figure rows, lightbox, KaTeX, achievements carousel
+│   ├── components/         # Lightbox, achievements carousel, demo videos, references
 │   └── styles.css          # Évry / IBISC / Paris-Saclay palette
-├── public/                 # Figures, logos, achievement photos, hero photo (img/hero.jpg)
+├── public/                 # Logos, demo videos, achievement and team photos, hero photo (img/hero.jpg)
 ├── design/                 # logo.drawio source and its SVG/PNG exports
 ├── index.html
 └── .github/workflows/pages.yml   # Build and deploy to GitHub Pages on push to main
