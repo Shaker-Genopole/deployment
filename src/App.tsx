@@ -8,10 +8,7 @@ import { href, routes, useRoute, type RouteId } from "./router";
 const views: Record<RouteId, ComponentType> = {
   overview: lazy(() => import("./views/Overview").then((m) => ({ default: m.Overview }))),
   research: lazy(() => import("./views/Research").then((m) => ({ default: m.Research }))),
-  architecture: lazy(() => import("./views/Architecture").then((m) => ({ default: m.Architecture }))),
-  agents: lazy(() => import("./views/Agents").then((m) => ({ default: m.Agents }))),
   timeline: lazy(() => import("./views/Timeline").then((m) => ({ default: m.Timeline }))),
-  evaluation: lazy(() => import("./views/Evaluation").then((m) => ({ default: m.Evaluation }))),
   team: lazy(() => import("./views/Team").then((m) => ({ default: m.Team }))),
 };
 

@@ -2,7 +2,7 @@ import { figures } from "../content";
 import { Figure, Media } from "../components/Figure";
 import { Section } from "../components/ui";
 
-// Each diagram sits beside the text that reads it, as on the Architecture page.
+// Each diagram sits beside the text that reads it, as as on the paper.
 export function Research() {
   return (
     <Section title="Proposed solution" lede="Prove the SLA, not the data.">
