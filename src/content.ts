@@ -126,7 +126,7 @@ const sizes: Record<string, [number, number]> = {
   "layers": [2400, 1584],
   "mcp": [3000, 1743],
   "microservice": [1800, 336],
-  "multitier": [2000, 1949],
+  "multitier": [2000, 2102],
   "overview": [3000, 2148],
   "pipeline": [3925, 2105],
   "topology": [1800, 1270],

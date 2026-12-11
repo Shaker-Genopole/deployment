@@ -56,6 +56,6 @@ d.edge(nodes[-1], mcp)
 d.edge(mcp, vis)
 d.write(os.path.join(OUT, "pipeline.drawio"), 840, 1190)
 
-# multi-tier deployment: drawn once in article/advance/tools/make_multitier.py, so the paper and the site
+# multi-tier deployment: the user's own draw.io page (Shaker - MultiTier Details) with larger text; the paper and the site
 # share one diagram; scripts/figures/multitier.drawio is a copy of article/advance/figures/multitier.drawio.
 
