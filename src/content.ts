@@ -61,7 +61,7 @@ export const project = {
     { name: "Adnan Imeri", aff: [3] },
     { name: "Nazim Agoulmine", aff: [4] },
   ],
-  // Same order and wording as the paper (article/advance/long/main.tex).
+  // Same order and wording as the paper (article/fc27/main.tex).
   affiliations: [
     "LyRIDS Research Centre, ECE Paris, France",
     "School of ICT, Hanoi University of Science and Technology (HUST), Vietnam",
